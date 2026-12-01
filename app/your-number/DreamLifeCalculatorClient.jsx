@@ -421,9 +421,9 @@ function CalculatorDialog({ id, title, icon: Icon, onClose, children }) {
     <div className={styles.precisionHousing}>
       <span className={styles.shellFace} aria-hidden="true" />
       <header className={`${styles.housingHead} ${styles.light}`}>
-        <span className={styles.housingIcon}><Icon aria-hidden="true" /></span><h2 id={id}>{title}</h2>
+        <span className={styles.dialogIconWell}><Icon aria-hidden="true" /></span><h2 id={id}>{title}</h2>
         <span className={styles.stripes} aria-hidden="true"><i /><i /><i /><i /></span>
-        <PrecisionKey iconOnly icon="close" label="Close" onClick={onClose} />
+        <PrecisionKey iconOnly icon="close" label="Close" className={styles.dialogKey} onClick={onClose} />
       </header>
       <div className={styles.precisionInsert}>{children}</div>
     </div>
@@ -1252,12 +1252,8 @@ export default function DreamLifeCalculatorClient() {
               <p className={styles.shareFoot}>{taxMode === "ato" ? `FY ${TAX_YEAR} settings` : `${simpleRate}% combined deduction rate`}<br />Planning estimate only<br /><b>ALLTHATSNEXT.COM/YOUR-NUMBER</b></p>
             </div>
             <div className={styles.modalActions}>
-              <button className={styles.primaryButton} onClick={shareSummary} type="button">
-                <Share2 size={16} /> {shareNotice || "Share summary"}
-              </button>
-              <button className={styles.secondaryButton} onClick={() => setShowShare(false)} type="button">
-                Done
-              </button>
+              <PrecisionKey className={styles.dialogKey} label={shareNotice || "Share summary"} icon="share" tone="mint" onClick={shareSummary} />
+              <PrecisionKey className={styles.dialogKey} label="Done" icon="close" onClick={() => setShowShare(false)} />
             </div>
             <p className={styles.modalNote}>You can also screenshot the card. No private budget data is uploaded.</p>
         </CalculatorDialog>
@@ -1293,7 +1289,7 @@ export default function DreamLifeCalculatorClient() {
                 },
               ].map((step) => (
                 <div className={styles.helpStep} key={step.number} style={{ "--help-colour": step.color }}>
-                  <span>{step.number}</span>
+                  <span className={styles.helpStepNumber}>{step.number}</span>
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
@@ -1301,16 +1297,14 @@ export default function DreamLifeCalculatorClient() {
                 </div>
               ))}
             </div>
-            <button className={styles.primaryButton} onClick={() => setShowHelp(false)} type="button" style={{ width: "100%", marginTop: "1rem" }}>
-              Start building
-            </button>
+            <PrecisionKey className={`${styles.dialogKey} ${styles.dialogFullKey}`} label="Start building" icon="right" tone="mint" onClick={() => setShowHelp(false)} />
         </CalculatorDialog>
       ) : null}
       {showReset && <CalculatorDialog id="reset-title" title="Reset calculator" icon={Trash2} onClose={() => setShowReset(false)}>
         <p>Reset every category and setting to the starter values?</p>
         <div className={styles.modalActions}>
-          <button className={styles.precisionMini} type="button" onClick={() => setShowReset(false)}>Cancel</button>
-          <button className={styles.precisionMini} type="button" style={{ "--f": COLOURS.pink }} onClick={resetAll}>Reset</button>
+          <PrecisionKey className={styles.dialogKey} label="Cancel" icon="close" onClick={() => setShowReset(false)} />
+          <PrecisionKey className={`${styles.dialogKey} ${styles.dialogResetKey}`} label="Reset" icon="reset" onClick={resetAll} />
         </div>
       </CalculatorDialog>}
     </div>

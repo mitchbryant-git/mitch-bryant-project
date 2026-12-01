@@ -1709,8 +1709,7 @@
 .calculatorDialog .housingHead .stripes{margin-left:auto}
 .calculatorDialog .modalActions{margin-top:12px}
 .calculatorDialog .helpSteps{gap:10px}
-.calculatorDialog .helpStep{padding:9px;border:1px solid #11141122;box-shadow:none}
-.calculatorDialog .primaryButton{background:var(--mint);border:1px solid #11141145;box-shadow:inset 0 1px #fff9,inset 0 -2px #11141118}
+.calculatorDialog .helpStep{padding:9px}
 .calculatorDialog .modalNote{font-family:var(--body);text-transform:none}
 .calculatorDialog .tipList{margin:0;padding:0 0 0 18px}
 .calculatorDialog .tipList li+li{margin-top:8px}
@@ -1740,3 +1739,67 @@
 .shareRow strong{color:var(--ink);font:750 13px var(--body);white-space:nowrap}
 .assumptionDetail a{color:#0052b8;text-decoration:underline}
 @media(max-width:720px){.footer{width:calc(100% - 28px);align-items:start;flex-wrap:wrap}.footer img{width:130px}.footer span{font-size:11px}.donutWrap{width:min(100%,215px)}.donutCenter strong{font-size:clamp(21px,6.8vw,29px)}}
+
+/* Dialog controls use the masthead's precision key faces, not legacy rounded buttons. */
+.calculatorDialog {
+  --mast: #f3eee1;
+  --mint: #08d8b8;
+  --pink: #f84878;
+}
+
+.calculatorDialog .dialogKey {
+  min-height: 46px;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--body);
+  white-space: normal;
+}
+
+.calculatorDialog .dialogKey:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.calculatorDialog .housingHead .dialogKey:focus-visible {
+  outline-color: white;
+}
+
+.calculatorDialog .dialogResetKey { --face: var(--pink); }
+.dialogFullKey { width: 100%; margin-top: 12px; }
+.calculatorDialog .dialogKey > span:has(> svg) {
+  border-radius: 0;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.dialogIconWell,
+.calculatorDialog .helpStep .helpStepNumber {
+  --well-cut: 7px;
+  --well-colour: color-mix(in srgb, var(--accent) 76%, var(--ink));
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: var(--well-colour);
+  box-shadow: inset 0 2px 5px #11141170, inset 0 -1px #fff9;
+  clip-path: polygon(var(--well-cut) 0, calc(100% - var(--well-cut)) 0, 100% var(--well-cut), 100% calc(100% - var(--well-cut)), calc(100% - var(--well-cut)) 100%, var(--well-cut) 100%, 0 calc(100% - var(--well-cut)), 0 var(--well-cut));
+}
+
+.dialogIconWell svg { width: 19px; height: 19px; }
+
+.calculatorDialog .helpStep {
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 1px 3px #11141126, inset 0 -1px #fff9;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+.calculatorDialog .helpStep .helpStepNumber {
+  --well-colour: var(--help-colour);
+  font-family: var(--display);
+  font-weight: 800;
+}
