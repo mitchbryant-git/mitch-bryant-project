@@ -3,19 +3,18 @@
 import { PrecisionKey, PrecisionPublicHeader } from "@/components/PrecisionPublicHeader";
 import YourNumberConsole from "./YourNumberConsole";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import { ATN_LOGO, ATN_LOGO_WIDTH, ATN_LOGO_HEIGHT } from "@/config/brand";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   Car,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
-  ExternalLink,
   Gem,
   GraduationCap,
   HandHeart,
   Heart,
   Home,
-  Info,
   Lightbulb,
   PartyPopper,
   PawPrint,
@@ -28,7 +27,6 @@ import {
   Trash2,
   Utensils,
   WalletCards,
-  X,
   Zap,
 } from "lucide-react";
 import { arc as d3Arc, easeCubicOut, interpolate, pie, select } from "d3";
@@ -399,6 +397,7 @@ function SegmentedControl({ options, value, onChange, label }) {
           key={option.value}
           onClick={() => onChange(option.value)}
           type="button"
+          aria-pressed={value === option.value}
         >
           {option.label}
         </button>
@@ -407,84 +406,40 @@ function SegmentedControl({ options, value, onChange, label }) {
   );
 }
 
-function Tip({ prompts, color }) {
-  const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState({ top: 0, left: 0, above: true });
-  const buttonRef = useRef(null);
-  const popoverRef = useRef(null);
-
-  const updatePosition = useCallback(() => {
-    if (!buttonRef.current) return;
-    const rect = buttonRef.current.getBoundingClientRect();
-    const above = rect.top > 340;
-    setPosition({
-      top: above ? rect.top - 10 : rect.bottom + 10,
-      left: Math.max(170, Math.min(rect.left + rect.width / 2, window.innerWidth - 170)),
-      above,
-    });
+function CalculatorDialog({ id, title, icon: Icon, onClose, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    return () => { if (dialog.open) dialog.close(); trigger?.focus(); };
   }, []);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    updatePosition();
+  return <dialog ref={ref} className={styles.calculatorDialog} aria-labelledby={id}
+    onCancel={(event) => { event.preventDefault(); onClose(); }}
+    onClick={(event) => { if (event.target === ref.current) onClose(); }}>
+    <div className={styles.precisionHousing}>
+      <span className={styles.shellFace} aria-hidden="true" />
+      <header className={`${styles.housingHead} ${styles.light}`}>
+        <span className={styles.housingIcon}><Icon aria-hidden="true" /></span><h2 id={id}>{title}</h2>
+        <span className={styles.stripes} aria-hidden="true"><i /><i /><i /><i /></span>
+        <PrecisionKey iconOnly icon="close" label="Close" onClick={onClose} />
+      </header>
+      <div className={styles.precisionInsert}>{children}</div>
+    </div>
+  </dialog>;
+}
 
-    const closeFromOutside = (event) => {
-      if (!buttonRef.current?.contains(event.target) && !popoverRef.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    const closeFromEscape = (event) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-
-    window.addEventListener("scroll", updatePosition, true);
-    window.addEventListener("resize", updatePosition);
-    document.addEventListener("pointerdown", closeFromOutside);
-    document.addEventListener("keydown", closeFromEscape);
-    return () => {
-      window.removeEventListener("scroll", updatePosition, true);
-      window.removeEventListener("resize", updatePosition);
-      document.removeEventListener("pointerdown", closeFromOutside);
-      document.removeEventListener("keydown", closeFromEscape);
-    };
-  }, [open, updatePosition]);
-
-  return (
-    <>
-      <button
-        ref={buttonRef}
-        className={styles.tipButton}
-        type="button"
-        aria-label="Show ideas for this category"
-        aria-expanded={open}
-        onClick={(event) => {
-          event.stopPropagation();
-          updatePosition();
-          setOpen((current) => !current);
-        }}
-      >
-        <Lightbulb size={14} />
-      </button>
-      {open ? (
-        <div
-          ref={popoverRef}
-          className={styles.tipPopover}
-          role="dialog"
-          style={{
-            top: position.top,
-            left: position.left,
-            transform: position.above ? "translate(-50%, -100%)" : "translate(-50%, 0)",
-            "--tip-color": color,
-          }}
-        >
-          <strong>Things to think about</strong>
-          {prompts.map((prompt) => (
-            <p key={prompt}>{prompt}</p>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
+function Tip({ prompts, name }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return <>
+    <button className={styles.tipButton} type="button" aria-label={`Show ideas for ${name}`} aria-haspopup="dialog"
+      onClick={() => setOpen(true)}><Lightbulb size={14} /></button>
+    {open && <CalculatorDialog id={id} title={`Ideas for ${name}`} icon={Lightbulb} onClose={() => setOpen(false)}>
+      <ul className={styles.tipList}>{prompts.map((prompt) => <li key={prompt}>{prompt}</li>)}</ul>
+    </CalculatorDialog>}
+  </>;
 }
 
 function CurrencyInput({ value, onChange, placeholder = "0", ariaLabel }) {
@@ -520,19 +475,15 @@ function TextInput({ value, onChange, placeholder, ariaLabel }) {
   );
 }
 
-function StatBox({ label, value, note, color }) {
-  return (
-    <div className={styles.statBox} style={{ "--stat-colour": color }}>
-      <span className={styles.microLabel}>{label}</span>
-      <strong>{value}</strong>
-      {note ? <small>{note}</small> : null}
-    </div>
-  );
+function HousingHead({ icon: Icon, title, detail, light = false }) {
+  return <><span className={styles.shellFace} aria-hidden="true" /><header className={`${styles.housingHead} ${light ? styles.light : ""}`}>
+    <span className={styles.housingIcon}><Icon aria-hidden="true" /></span><div><h2>{title}</h2>{detail && <p>{detail}</p>}</div>
+    <span className={styles.stripes} aria-hidden="true"><i /><i /><i /><i /></span></header></>;
 }
 
-function DonutChart({ data, size = 220 }) {
+function DonutChart({ data, active, onActive, displayFrequency, total, size = 270 }) {
   const svgRef = useRef(null);
-  const [hovered, setHovered] = useState(null);
+  const hovered = data.find((item) => item.id === active);
 
   useEffect(() => {
     if (!svgRef.current || data.length === 0) return;
@@ -543,9 +494,10 @@ function DonutChart({ data, size = 220 }) {
     const group = svg
       .attr("width", size)
       .attr("height", size)
+      .attr("viewBox", `0 0 ${size} ${size}`)
       .append("g")
       .attr("transform", `translate(${radius},${radius})`);
-    const pieGenerator = pie().value((item) => item.value).sort(null).padAngle(0.035);
+    const pieGenerator = pie().value((item) => item.value).sort(null).padAngle(0.004);
     const arc = d3Arc().innerRadius(radius * 0.6).outerRadius(radius * 0.88).cornerRadius(5);
     const hoverArc = d3Arc().innerRadius(radius * 0.57).outerRadius(radius * 0.93).cornerRadius(5);
     const paths = group
@@ -557,9 +509,10 @@ function DonutChart({ data, size = 220 }) {
       .attr("fill", (item) => item.data.color)
       .attr("stroke", "#111411")
       .attr("stroke-width", 2)
-      .attr("opacity", 0);
+      .attr("data-chart-id", (item) => item.data.id)
+      .attr("opacity", 1);
 
-    paths
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) paths
       .transition()
       .duration(650)
       .delay((item, index) => index * 55)
@@ -577,13 +530,21 @@ function DonutChart({ data, size = 220 }) {
       .style("cursor", "pointer")
       .on("mouseenter", function handleEnter(event, item) {
         select(this).transition().duration(150).attr("d", hoverArc);
-        setHovered(item.data);
+        onActive(item.data.id);
       })
       .on("mouseleave", function handleLeave() {
         select(this).transition().duration(150).attr("d", arc);
-        setHovered(null);
-      });
-  }, [data, size]);
+        onActive(null);
+      })
+      .on("click", (_, item) => onActive(item.data.id));
+    return () => { paths.interrupt(); };
+  }, [data, size, onActive]);
+
+  useEffect(() => {
+    select(svgRef.current).selectAll("path").attr("opacity", function () {
+      return !active || this.dataset.chartId === active ? 1 : .45;
+    });
+  }, [active, data]);
 
   return (
     <div className={styles.donutWrap}>
@@ -592,8 +553,9 @@ function DonutChart({ data, size = 220 }) {
         className={styles.donutCenter}
         style={{ "--donut-colour": hovered?.color || COLOURS.purple }}
       >
-        <small>{hovered?.label || "Active categories"}</small>
-        <strong>{hovered ? `${hovered.percent}%` : data.length}</strong>
+        <small>{hovered?.label || "Total spending"}</small>
+        <strong>{formatCurrency(yearToDisplay(hovered?.value ?? total, displayFrequency))}</strong>
+        <small>/{frequencyShort(displayFrequency)} · {hovered ? hovered.percent + "%" : data.length + " categories"}</small>
       </div>
     </div>
   );
@@ -619,6 +581,7 @@ function EmptyState({ color, onAdd, onAddBig }) {
 }
 
 export default function DreamLifeCalculatorClient() {
+  const [activeCategory, setActiveCategory] = useState(null);
   const [categories, setCategories] = useState(buildDefaults);
   const [displayFrequency, setDisplayFrequency] = useState("weekly");
   const [taxMode, setTaxMode] = useState("ato");
@@ -627,6 +590,7 @@ export default function DreamLifeCalculatorClient() {
   const [includeSuper, setIncludeSuper] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [showReset, setShowReset] = useState(false);
   const [shareNotice, setShareNotice] = useState("");
   const [removingItems, setRemovingItems] = useState(new Set());
   const [newItems, setNewItems] = useState(new Set());
@@ -655,18 +619,6 @@ export default function DreamLifeCalculatorClient() {
       includeSuper,
     });
   }, [categories, displayFrequency, includeHelp, includeSuper, mounted, simpleRate, taxMode]);
-
-  useEffect(() => {
-    if (!showShare && !showHelp) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") {
-        setShowShare(false);
-        setShowHelp(false);
-      }
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [showHelp, showShare]);
 
   const totals = useMemo(() => {
     const byCategory = {};
@@ -709,6 +661,13 @@ export default function DreamLifeCalculatorClient() {
     includeSuper ? income.packageValue : income.gross,
     displayFrequency,
   );
+  const incomeParts = [
+    { label: "After-tax lifestyle cost", value: totals.grandYearly, colour: COLOURS.mint },
+    { label: taxMode === "simple" ? "Combined deductions" : "Income tax estimate", value: income.tax, colour: COLOURS.pink },
+    ...(taxMode === "ato" ? [{ label: "Medicare allowance", value: income.medicare, colour: COLOURS.yellow }] : []),
+    ...(includeHelp && taxMode === "ato" ? [{ label: "HELP repayment estimate", value: income.help, colour: COLOURS.purple }] : []),
+    ...(includeSuper ? [{ label: "Employer super", value: Math.max(0, income.packageValue - income.gross), colour: COLOURS.blue }] : []),
+  ];
   const itemCount = categories.reduce((sum, category) => sum + category.items.length, 0);
 
   const sortedCategories = useMemo(
@@ -724,7 +683,8 @@ export default function DreamLifeCalculatorClient() {
 
   const donutData = useMemo(
     () =>
-      sortedCategories.slice(0, 8).map((category) => ({
+      sortedCategories.map((category) => ({
+        id: category.id,
         label: category.label,
         value: totals.byCategory[category.id] || 0,
         color: category.color,
@@ -844,7 +804,7 @@ export default function DreamLifeCalculatorClient() {
     );
 
   const resetAll = () => {
-    if (!window.confirm("Reset every category and setting to the starter values?")) return;
+    setShowReset(false);
     setCategories(buildDefaults());
     setDisplayFrequency("weekly");
     setTaxMode("ato");
@@ -854,9 +814,7 @@ export default function DreamLifeCalculatorClient() {
   };
 
   const shareSummary = async () => {
-    const summary = `My number estimate: ${formatCurrency(displayedLifeCost)}/${frequencyShort(
-      displayFrequency,
-    )}. Estimated gross income target: ${formatCurrency(income.gross)}/year.`;
+    const summary = `Lifestyle cost after tax: ${formatCurrency(displayedLifeCost)}/${frequencyShort(displayFrequency)}. Estimated gross salary before tax: ${formatCurrency(income.gross)}/year.${includeSuper ? ` Total package including super: ${formatCurrency(income.packageValue)}/year.` : ""} Planning estimate only.`;
     try {
       if (navigator.share) {
         await navigator.share({ title: "My Number", text: summary });
@@ -880,7 +838,7 @@ export default function DreamLifeCalculatorClient() {
       <PrecisionPublicHeader
         variant="number"
         onShare={() => setShowShare(true)}
-        onReset={resetAll}
+        onReset={() => setShowReset(true)}
         onHelp={() => setShowHelp(true)}
       />
 
@@ -914,17 +872,20 @@ export default function DreamLifeCalculatorClient() {
             <div>
               <p className={styles.sectionKicker}>Build the lifestyle</p>
               <h2 className={styles.sectionTitle}>What does your life cost?</h2>
+              <p>Set your own expenses and see the income that could support them.</p>
             </div>
-            <SegmentedControl
+            <div className={styles.frequencyWrap}><span>Display costs as</span><SegmentedControl
               label="Display costs as"
               options={DISPLAY_FREQUENCIES}
               value={displayFrequency}
               onChange={setDisplayFrequency}
-            />
+            /></div>
           </div>
 
           <div className={styles.workspaceGrid}>
-            <div className={styles.categoryColumn}>
+            <section className={`${styles.categoryColumn} ${styles.precisionHousing}`} aria-label="Your expenses">
+              <HousingHead icon={WalletCards} title="Your expenses" detail="Set the costs that belong in your life." light />
+              <div className={styles.precisionInsert}>
               <div className={styles.plannerNote}>
                 <Lightbulb size={20} />
                 <span>
@@ -933,7 +894,7 @@ export default function DreamLifeCalculatorClient() {
                 </span>
               </div>
 
-              {categories.map((category) => {
+              <div className={styles.categories}>{categories.map((category) => {
                 const Icon = ICONS[category.icon] || Gem;
                 const categoryYearly = totals.byCategory[category.id] || 0;
                 const isCustom = category.id.startsWith("custom-");
@@ -942,7 +903,7 @@ export default function DreamLifeCalculatorClient() {
                   <article
                     className={`${styles.categoryCard} ${category.expanded ? styles.categoryCardOpen : ""}`}
                     key={category.id}
-                    style={{ "--cat-color": category.color }}
+                    style={{ "--cat-color": category.color, "--cat": category.color, "--icon-ink": [COLOURS.purple, COLOURS.blue].includes(category.color) ? "#fff" : "#111411" }}
                   >
                     <div
                       className={styles.categoryTrigger}
@@ -972,15 +933,15 @@ export default function DreamLifeCalculatorClient() {
                             {category.label}
                           </span>
                         )}
-                        <Tip prompts={category.prompts} color={category.color} />
+                        <Tip prompts={category.prompts} name={category.label} />
                       </span>
-                      <span className={styles.categoryAmount}>
+                      <>
                         <span className={styles.categoryTotal}>
                           {formatCurrency(yearToDisplay(categoryYearly, displayFrequency))}/
                           {frequencyShort(displayFrequency)}
                         </span>
-                        {category.expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                      </span>
+                        <span className={styles.categoryChevron}><ChevronDown size={18} /></span>
+                      </>
                     </div>
 
                     {category.expanded ? (
@@ -1114,7 +1075,7 @@ export default function DreamLifeCalculatorClient() {
                     ) : null}
                   </article>
                 );
-              })}
+              })}</div>
 
               <button
                 className={`${styles.addButton} ${styles.customCategoryButton}`}
@@ -1123,138 +1084,45 @@ export default function DreamLifeCalculatorClient() {
               >
                 <Plus size={16} /> Add a custom category
               </button>
-            </div>
+              <a className={styles.backToResult} href="#your-number-result">Back to your number</a>
+              </div>
+            </section>
 
-            <aside className={styles.resultsRail} aria-live="polite">
-              <section className={`${styles.resultCard} ${styles.lifeNumberCard}`}>
-                <p className={styles.microLabel}>Your number</p>
-                <AnimatedCurrency
-                  value={displayedLifeCost}
-                  className={styles.bigNumber}
-                  suffix={`/${frequencyShort(displayFrequency)}`}
-                />
-                <div className={styles.resultMeta}>
-                  <span>{formatCurrency(totals.grandYearly)}/year</span>
-                  <span>{itemCount} line items</span>
+            <aside className={styles.resultsRail}>
+              <section className={`${styles.precisionHousing} ${styles.lifeNumberCard}`} aria-live="polite" id="your-number-result">
+                <HousingHead icon={Gem} title="Your number" />
+                <div className={styles.resultContent}>
+                  <p className={styles.resultLabel}>Your lifestyle cost · after tax</p>
+                  <AnimatedCurrency value={displayedLifeCost} className={styles.bigNumber} suffix={`/${frequencyShort(displayFrequency)}`} />
+                  <div className={styles.numberUnderline} />
+                  <div className={styles.resultMeta}><span>{formatCurrency(totals.grandYearly)}/year</span><span>{itemCount} line items</span></div>
+                  <div className={`${styles.precisionInsert} ${styles.darkReadout} ${styles.incomeReadout}`}>
+                    <div><p className={styles.readoutLabel}>{includeSuper ? "Estimated total package including super" : "Estimated gross salary"}</p>
+                      <AnimatedCurrency value={includeSuper ? income.packageValue : income.gross} className={styles.incomeTargetValue} />
+                      <span className={styles.readoutPeriod}>/year</span>
+                      <p className={styles.readoutSecondary}>{includeSuper ? `Base salary before tax: ${formatCurrency(income.gross)}/year` : `About ${formatCurrency(displayedIncomeTarget)}/${frequencyShort(displayFrequency)} before tax`}</p>
+                    </div>
+                    <button className={styles.precisionMini} type="button" onClick={() => setShowShare(true)}>Share <Share2 size={15} /></button>
+                  </div>
+                  <p className={styles.resultNote}>Planning estimate only. Change the inputs to see what your lifestyle could require.</p>
                 </div>
               </section>
-
-              <section className={`${styles.resultCard} ${styles.incomeTargetCard}`}>
-                <p className={styles.microLabel}>Estimated income target</p>
-                <h3>{includeSuper ? "Total package" : "Gross salary"}</h3>
-                <AnimatedCurrency
-                  value={includeSuper ? income.packageValue : income.gross}
-                  className={styles.incomeTargetValue}
-                />
-                <p>
-                  About {formatCurrency(displayedIncomeTarget)}/{frequencyShort(displayFrequency)} before tax
-                  {includeSuper ? ", including super" : ""}.
-                </p>
-                <a className={styles.railLink} href="#income-model">
-                  Inspect the estimate <ExternalLink size={13} />
-                </a>
-              </section>
-
-              <div className={styles.saveStatus}>
-                <CheckCircle2 size={16} /> Changes save automatically on this device
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section
-          className={styles.incomeSection}
-          id="income-model"
-          style={{ "--section-colour": COLOURS.mint }}
-        >
-          <div className={styles.sectionHeader}>
-            <div>
-              <p className={styles.sectionKicker}>Reverse engineer the money</p>
-              <h2 className={styles.sectionTitle}>What might you need to earn?</h2>
-            </div>
-          </div>
-
-          <div className={styles.incomePanel}>
-            <p className={styles.incomeIntro}>
-              Your selected lifestyle costs <strong>{formatCurrency(totals.grandYearly)} each year after tax</strong>.
-              Adjust the model below to estimate the gross income that could fund it.
-            </p>
-
-            <div className={styles.controlRow}>
-              <SegmentedControl
-                label="Income estimate mode"
-                options={[
-                  { value: "ato", label: "Australian settings" },
-                  { value: "simple", label: "Simple percentage" },
-                ]}
-                value={taxMode}
-                onChange={setTaxMode}
-              />
-              <button
-                className={`${styles.toggleButton} ${includeHelp ? styles.toggleButtonActive : ""}`}
-                style={{ "--toggle-colour": COLOURS.purple }}
-                onClick={() => setIncludeHelp((current) => !current)}
-                type="button"
-                aria-pressed={includeHelp}
-              >
-                <GraduationCap size={16} /> HELP debt {includeHelp ? "on" : "off"}
-              </button>
-              <button
-                className={`${styles.toggleButton} ${includeSuper ? styles.toggleButtonActive : ""}`}
-                style={{ "--toggle-colour": COLOURS.yellow }}
-                onClick={() => setIncludeSuper((current) => !current)}
-                type="button"
-                aria-pressed={includeSuper}
-              >
-                <WalletCards size={16} /> Super {includeSuper ? "on" : "off"}
-              </button>
-            </div>
-
-            {taxMode === "simple" ? (
-              <label className={styles.simpleRate}>
-                <span className={styles.microLabel}>Combined deduction rate</span>
-                <input
-                  type="range"
-                  min={10}
-                  max={50}
-                  step={1}
-                  value={simpleRate}
-                  onChange={(event) => setSimpleRate(Number.parseInt(event.target.value, 10))}
-                />
-                <strong>{simpleRate}%</strong>
-              </label>
-            ) : null}
-
-            <div className={styles.statGrid}>
-              <StatBox
-                label={includeSuper ? "Total package" : "Gross salary"}
-                value={formatCurrency(includeSuper ? income.packageValue : income.gross)}
-                note={includeSuper ? `Base salary ${formatCurrency(income.gross)}` : "Before tax"}
-                color={COLOURS.mint}
-              />
-              <StatBox
-                label="Income tax estimate"
-                value={formatCurrency(income.tax)}
-                note={taxMode === "ato" ? `${TAX_YEAR} resident brackets` : `${simpleRate}% model`}
-                color={COLOURS.pink}
-              />
-              <StatBox
-                label="Medicare allowance"
-                value={formatCurrency(income.medicare)}
-                note={taxMode === "ato" ? "Simple 2% allowance" : "Included in chosen rate"}
-                color={COLOURS.yellow}
-              />
-              <StatBox
-                label={includeHelp ? "HELP repayment estimate" : "After-tax life cost"}
-                value={formatCurrency(includeHelp ? income.help : totals.grandYearly)}
-                note={includeHelp ? `${TAX_YEAR} marginal settings` : "Your selected categories"}
-                color={includeHelp ? COLOURS.purple : COLOURS.blue}
-              />
-            </div>
-
-            <div className={styles.estimateNote}>
-              <Info size={17} />
-              <span>
+              <section className={`${styles.precisionHousing} ${styles.incomeSection}`} id="income-model">
+                <HousingHead icon={WalletCards} title="What might you need to earn?" detail="Adjust the estimate to suit your situation." />
+                <div className={styles.precisionInsert}>
+                  <div className={styles.taxSegments}><SegmentedControl label="Income estimate mode" options={[{ value: "ato", label: "Australian settings" }, { value: "simple", label: "Simple percentage" }]} value={taxMode} onChange={setTaxMode} /></div>
+                  <div className={styles.modelToggles}>
+                    <button className={styles.precisionToggle} onClick={() => setIncludeHelp((value) => !value)} type="button" aria-pressed={includeHelp}>HELP debt <span className={styles.switch} aria-hidden="true" /></button>
+                    <button className={styles.precisionToggle} onClick={() => setIncludeSuper((value) => !value)} type="button" aria-pressed={includeSuper}>Include super <span className={styles.switch} aria-hidden="true" /></button>
+                  </div>
+                  {taxMode === "simple" && <label className={styles.simpleRate}><span>Combined deduction rate</span><strong>{simpleRate}%</strong><input type="range" min={10} max={50} step={1} value={simpleRate} onChange={(event) => setSimpleRate(Number.parseInt(event.target.value, 10))} /></label>}
+                  <div className={styles.statlist}>
+                    {incomeParts.map(({label, value, colour}) => <div className={styles.statline} key={label}><span><i style={{ "--t": colour }} aria-hidden="true" />{label}</span><b>{formatCurrency(value)}</b></div>)}
+                    <div className={`${styles.statline} ${styles.total}`}><span>{includeSuper ? "Estimated total package including super" : "Estimated gross salary"}</span><b>{formatCurrency(includeSuper ? income.packageValue : income.gross)}</b></div>
+                  </div>
+                  <div className={styles.incomeBar} aria-hidden="true">{incomeParts.filter(({value}) => value > 0).map(({label, value, colour}) => <span key={label} style={{ flex: value, background: colour }} />)}</div>
+                  <p className={styles.modelCaption}>Annual figures · {taxMode === "ato" ? `FY ${TAX_YEAR} resident brackets` : `${simpleRate}% combined deduction rate`}</p>
+                  <details className={styles.assumptionDetail}><summary>How the estimate works</summary><p>
                 Planning estimate only. Australian mode uses {TAX_YEAR} resident tax brackets, a simple 2%
                 Medicare allowance, 12% super when selected, and current marginal HELP settings. It does not
                 model offsets, deductions, Medicare reductions or surcharge, family circumstances, other
@@ -1271,58 +1139,67 @@ export default function DreamLifeCalculatorClient() {
                   StudyAssist guidance
                 </a>{" "}
                 for your situation.
-              </span>
-            </div>
+
+                  </p></details>
+                </div>
+              </section>
+              <div className={styles.saveStatus}><CheckCircle2 size={14} /> Changes save automatically on this device</div>
+            </aside>
           </div>
         </section>
 
         {sortedCategories.length > 0 ? (
           <section
-            className={styles.breakdownSection}
+            className={`${styles.precisionHousing} ${styles.breakdownSection}`}
             id="spending-breakdown"
             style={{ "--section-colour": COLOURS.blue }}
           >
-            <div className={styles.sectionHeader}>
-            <div>
-                <p className={styles.sectionKicker}>See the trade-offs</p>
-                <h2 className={styles.sectionTitle}>Where does the money go?</h2>
-              </div>
-            </div>
-
-            <div className={styles.breakdownPanel}>
+            <HousingHead icon={Gem} title="Where does the money go?" detail="See the trade-offs behind your number." light />
+            <div className={styles.precisionInsert}>
               <div className={styles.breakdownLayout}>
-                <DonutChart data={donutData} />
+                <div className={`${styles.precisionInsert} ${styles.darkReadout} ${styles.chartDisplay}`}>
+                  <p className={styles.chartLabel}>Lifestyle cost breakdown</p>
+                  <DonutChart data={donutData} active={activeCategory} onActive={setActiveCategory} displayFrequency={displayFrequency} total={totals.grandYearly} />
+                  <p className={styles.chartFooter}>Hover, tap or select a category to explore.</p>
+                </div>
                 <div className={styles.breakdownList}>
-                  {sortedCategories.slice(0, 8).map((category) => {
+                  {sortedCategories.map((category) => {
                     const yearly = totals.byCategory[category.id] || 0;
                     const percentage = totals.grandYearly > 0 ? (yearly / totals.grandYearly) * 100 : 0;
                     const Icon = ICONS[category.icon] || Gem;
                     return (
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={activeCategory === category.id}
+                        onFocus={() => setActiveCategory(category.id)}
+                        onBlur={() => setActiveCategory(null)}
+                        onPointerEnter={(event) => { if (event.pointerType === "mouse") setActiveCategory(category.id); }}
+                        onPointerLeave={(event) => { if (event.pointerType === "mouse") setActiveCategory(null); }}
+                        onClick={() => setActiveCategory(category.id)}
                         className={styles.breakdownRow}
                         key={category.id}
                         style={{
                           "--row-colour": category.color,
-                          "--row-width": `${Math.max(percentage, 1)}%`,
+                          "--row-width": `${percentage}%`,
                         }}
                       >
                         <span className={styles.breakdownIcon}>
                           <Icon size={15} />
                         </span>
-                        <div>
-                          <div className={styles.breakdownName}>
+                        <span className={styles.breakCopy}>
+                          <span className={styles.breakdownName}>
                             <span>{category.label}</span>
                             <span>
                               {formatCurrency(yearToDisplay(yearly, displayFrequency))}/
                               {frequencyShort(displayFrequency)}
                             </span>
-                          </div>
-                          <div className={styles.barTrack}>
-                            <div className={styles.barFill} />
-                          </div>
-                        </div>
+                          </span>
+                          <span className={styles.barTrack}>
+                            <span className={styles.barFill} />
+                          </span>
+                        </span>
                         <span className={styles.breakdownPct}>{percentage.toFixed(1)}%</span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -1333,41 +1210,28 @@ export default function DreamLifeCalculatorClient() {
       </main>
 
       <footer className={styles.footer}>
-        <span>ATN-01 // Your Number // Planning estimate only</span>
+        <Link href="/" aria-label="All That's Next home"><Image src={ATN_LOGO} alt="All That's Next" width={ATN_LOGO_WIDTH} height={ATN_LOGO_HEIGHT} unoptimized /></Link>
+        <span>ATN-01 / Your Number / Planning estimate only</span>
         <span>
           Built by <Link href="/">All That&apos;s Next</Link>
         </span>
       </footer>
 
       {showShare ? (
-        <div className={styles.modalOverlay} onClick={() => setShowShare(false)} role="presentation">
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="share-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button className={styles.modalClose} onClick={() => setShowShare(false)} type="button" aria-label="Close share panel">
-              <X size={18} />
-            </button>
-            <div className={styles.modalHeader}>
-              <p className={styles.sectionKicker}>Share centre</p>
-              <h2 id="share-title">Your number</h2>
-            </div>
-            <div className={styles.shareCard}>
+        <CalculatorDialog id="share-title" title="Share your number" icon={Share2} onClose={() => setShowShare(false)}>
+            <div className={`${styles.precisionHousing} ${styles.shareCard}`}>
+              <span className={styles.shellFace} aria-hidden="true" />
               <div className={styles.shareCardTop}>
-                <span className={styles.microLabel}>My Number</span>
-                <span className={styles.microLabel}>ATN-01</span>
+                <span className={styles.microLabel}>ATN-01 / YOUR NUMBER</span>
+                <span className={styles.shareStripes} aria-hidden="true"><i /><i /><i /><i /></span>
               </div>
-              <span className={styles.shareCardValue}>
+              <div className={styles.shareFace}><p className={styles.resultLabel}>Your lifestyle cost · after tax</p>
+              <span className={styles.bigNumber}>
                 {formatCurrency(displayedLifeCost)}
                 <small>/{frequencyShort(displayFrequency)}</small>
               </span>
-              <p className={styles.shareIncome}>
-                Estimated gross income target: {formatCurrency(income.gross)}/year
-                {includeSuper ? ` · ${formatCurrency(income.packageValue)} package` : ""}
-              </p>
+              <div className={styles.numberUnderline} /><div className={`${styles.precisionInsert} ${styles.darkReadout} ${styles.shareGross}`}><span>Estimated gross salary before tax</span><b>{formatCurrency(income.gross)}<span>/year</span></b>{includeSuper && <span>Total package including super: {formatCurrency(income.packageValue)}/year</span>}</div>
+              </div>
               <div className={styles.shareRows}>
                 {sortedCategories.slice(0, 4).map((category) => (
                   <div
@@ -1385,6 +1249,7 @@ export default function DreamLifeCalculatorClient() {
                   </div>
                 ))}
               </div>
+              <p className={styles.shareFoot}>{taxMode === "ato" ? `FY ${TAX_YEAR} settings` : `${simpleRate}% combined deduction rate`}<br />Planning estimate only<br /><b>ALLTHATSNEXT.COM/YOUR-NUMBER</b></p>
             </div>
             <div className={styles.modalActions}>
               <button className={styles.primaryButton} onClick={shareSummary} type="button">
@@ -1395,26 +1260,11 @@ export default function DreamLifeCalculatorClient() {
               </button>
             </div>
             <p className={styles.modalNote}>You can also screenshot the card. No private budget data is uploaded.</p>
-          </div>
-        </div>
+        </CalculatorDialog>
       ) : null}
 
       {showHelp ? (
-        <div className={styles.modalOverlay} onClick={() => setShowHelp(false)} role="presentation">
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="help-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button className={styles.modalClose} onClick={() => setShowHelp(false)} type="button" aria-label="Close help panel">
-              <X size={18} />
-            </button>
-            <div className={styles.modalHeader}>
-              <p className={styles.sectionKicker}>Quick start</p>
-              <h2 id="help-title">How this works</h2>
-            </div>
+        <CalculatorDialog id="help-title" title="How it works" icon={Lightbulb} onClose={() => setShowHelp(false)}>
             <div className={styles.helpSteps}>
               {[
                 {
@@ -1454,9 +1304,15 @@ export default function DreamLifeCalculatorClient() {
             <button className={styles.primaryButton} onClick={() => setShowHelp(false)} type="button" style={{ width: "100%", marginTop: "1rem" }}>
               Start building
             </button>
-          </div>
-        </div>
+        </CalculatorDialog>
       ) : null}
+      {showReset && <CalculatorDialog id="reset-title" title="Reset calculator" icon={Trash2} onClose={() => setShowReset(false)}>
+        <p>Reset every category and setting to the starter values?</p>
+        <div className={styles.modalActions}>
+          <button className={styles.precisionMini} type="button" onClick={() => setShowReset(false)}>Cancel</button>
+          <button className={styles.precisionMini} type="button" style={{ "--f": COLOURS.pink }} onClick={resetAll}>Reset</button>
+        </div>
+      </CalculatorDialog>}
     </div>
   );
 }
