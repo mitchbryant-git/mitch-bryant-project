@@ -6,7 +6,7 @@ import { TuesdayTypeInsertion } from "./TuesdayTypeInsertion";
 import { YourNumberInsertion } from "./YourNumberInsertion";
 import { HecsInsertion } from "./HecsInsertion";
 import { GrowthLabInsertion } from "./GrowthLabInsertion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { modules } from "@/config/modules";
 import { moduleMotion } from "@/config/module-motion";
 import { moduleFraming } from "@/config/module-framing";
@@ -14,6 +14,9 @@ import { useModuleInsertion } from "./useModuleInsertion";
 import { useCartridgeSound } from "./useCartridgeSound";
 import { BigGamePlaybookSection } from "./BigGamePlaybookSection";
 import { AnimatedCartridge } from "./AnimatedCartridge";
+import { ArrowLeft } from "lucide-react";
+import { PrecisionKey } from "@/components/PrecisionPublicHeader";
+import { RecessedMarks } from "./HomeV3Details";
 import styles from "./ModuleBay.module.css";
 
 const presentation = [
@@ -23,6 +26,8 @@ const presentation = [
   { id: "growth-lab", colour: "orange", question: ["How do I turn a plan", "into progress?"], description: ["Choose one useful move today.", "Build evidence that you’re moving forward."], action: "Invited? Open your lab", open: "Sign in to Growth Lab", width: 1208, height: 1302 },
   { id: "big-game", colour: "yellow", question: ["The life you want.", "A plan to build it."], description: ["Your life. Your choices. Your next move.", "Connect your whole life with a practical plan."], action: "Explore the Playbook", open: "Open Big Game Playbook", width: 1200, height: 900 },
 ].map((item) => ({ ...modules.find((module) => module.id === item.id), ...item }));
+
+const accessLabel = { "tuesday-type": "Free beta", "dream-life": "Live now", help: "Live now", "growth-lab": "Private beta", "big-game": "Private preview" };
 
 export function ModuleBay() {
   const [selectedId, setSelectedId] = useState(null);
@@ -35,6 +40,7 @@ export function ModuleBay() {
   const art = useRef(null);
   const status = useRef(null);
   const sound = useCartridgeSound();
+  const armSound = sound.arm;
   const { start: startInsertion, stop: stopInsertion, fit: fitInsertion } = useModuleInsertion(dialog, art, status, sound.sync, sound.cancel);
   const selected = presentation.find((module) => module.id === selectedId) ?? presentation[0];
   const frame = moduleFraming.modules[selected.id];
@@ -57,15 +63,29 @@ export function ModuleBay() {
     };
   }, [selectedId, startInsertion, stopInsertion]);
 
-  function selectModule(module, event) {
+  const selectModule = useCallback((module, event, opener = event.currentTarget) => {
     if (opening.current || dialog.current.open) return;
     opening.current = true;
     openedAt.current = performance.now();
     pointerOpening.current = event.detail > 0;
-    originButton.current = event.currentTarget;
-    sound.arm(event.nativeEvent);
+    originButton.current = opener;
+    armSound(event.nativeEvent ?? event);
     setSelectedId(module.id);
-  }
+  }, [armSound]);
+
+  useEffect(() => {
+    const method = document.getElementById("method");
+    function previewMethod(event) {
+      const link = event.target.closest("[data-home-preview]");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const selectedModule = presentation.find((item) => item.id === link.dataset.homePreview);
+      if (!selectedModule) return;
+      event.preventDefault();
+      selectModule(selectedModule, event, link);
+    }
+    method?.addEventListener("click", previewMethod);
+    return () => method?.removeEventListener("click", previewMethod);
+  }, [selectModule]);
 
   function returnToCartridges() {
     // Ignore a queued close event from a previous run after an immediate reopen.
@@ -100,7 +120,8 @@ export function ModuleBay() {
   }
 
   return (
-    <section className={styles.modules} id="modules" aria-labelledby="module-heading">
+    <section className="home-v3-module-bay wrap" id="modules" aria-labelledby="module-heading">
+      <header className="home-v3-section-intro"><div><p className="kicker"><i aria-hidden="true" /> The Life Console</p><h2 id="module-heading">Choose your next move.</h2></div><p>You don&apos;t need to have it all figured out. Start with the question that matters to you right now.</p></header>
       <BigGamePlaybookSection onOpen={(event) => selectModule(presentation.find((item) => item.id === "big-game"), event)} />
       <svg width="0" height="0" className={styles.clipDefinitions} aria-hidden="true" focusable="false">
         <defs>{Object.entries(moduleMotion).filter(([,config])=>config.enabled!==false).map(([id, config]) => (
@@ -110,41 +131,40 @@ export function ModuleBay() {
           </clipPath>
         ))}</defs>
       </svg>
-      <h2 className={styles.sectionLabel} id="module-heading">Choose your next move</h2>
-      <div className={styles.grid}>
-        {presentation.filter((module)=>module.id!=="big-game").map((module) => (
-          <article
-            className={styles.card}
-            style={{ "--accent": `var(--${module.colour})` }}
-            key={module.id}
-            data-scroll-card
-          >
-            <div className={styles.artStage} data-module={module.id}>
-              <AnimatedCartridge className={styles.cartridgeArt} src={module.cartridgeImage} motion={module.cartridgeMotion} alt={`Original ${module.name} cartridge`} width={module.width} height={module.height} />
-            </div>
-            <div className={styles.copy}>
-              <h3>{module.question[0]}<br />{module.question[1]}</h3>
-              <p>{module.description[0]}<br className={styles.desktopBreak} />{" "}{module.description[1]}</p>
-              <button
-                type="button"
-                className={`${styles.selectButton} ${module.colour === "blue" || module.colour === "purple" ? styles.lightText : ""}`}
-                data-module={module.id}
-                data-module-select
-                aria-haspopup="dialog"
-                aria-controls="loaded-module"
-                onClick={(event) => selectModule(module, event)}
-              >{module.action}</button>
-              <noscript><a className={`${styles.selectButton} ${module.colour === "blue" || module.colour === "purple" ? styles.lightText : ""}`} href={module.href}>{module.action}</a></noscript>
-            </div>
-          </article>
-        ))}
+      <div className="bay-subhead"><div><p className="kicker"><i aria-hidden="true" /> Explore the tools</p><h2>Find the right starting point.</h2></div><p>Choose a cartridge to see what it does.</p></div>
+      <div className="module-grid">
+        {presentation.filter((module) => module.id !== "big-game").map((module) => {
+          const dark = module.colour === "blue" || module.colour === "purple";
+          const open = (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            selectModule(module, event);
+          };
+          return (
+            <article className="module housing" style={{ "--accent": "var(--" + module.colour + ")" }} key={module.id} data-product={module.id === "tuesday-type" ? "tt" : module.id === "dream-life" ? "yn" : module.id} data-scroll-card>
+              <div className="shell-face" aria-hidden="true" />
+              <header className="module-cap"><span className="module-name">{module.name}</span><RecessedMarks /></header>
+              <div className="module-insert">
+                <a className={styles.artStage + " product-art original-stage"} data-module={module.id} href={module.href} aria-label={"Preview " + module.name} aria-haspopup="dialog" aria-controls="loaded-module" onClick={open}>
+                  <AnimatedCartridge className={styles.cartridgeArt + " original-cartridge"} src={module.cartridgeImage} motion={module.cartridgeMotion} alt={"Original " + module.name + " cartridge"} width={module.width} height={module.height} />
+                  <span className="product-state">{accessLabel[module.id]}</span>
+                </a>
+                <div className="module-copy">
+                  <h3>{module.question.join(" ")}</h3>
+                  <p>{module.description.join(" ")}</p>
+                  <PrecisionKey hero label={module.action} icon="right" href={module.href} className={"product-key" + (dark ? " light-key" : "")} data-module={module.id} aria-haspopup="dialog" aria-controls="loaded-module" onClick={open} />
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      <noscript><style>{"[data-module-select] { display: none !important; }"}</style></noscript>
       <span ref={status} className={styles.status} role="status" aria-live="polite" />
       <dialog
         ref={dialog}
         id="loaded-module"
-        className={styles.dialog}
+        data-accent={["blue", "purple"].includes(selected.colour) ? "dark" : undefined}
+        className={styles.dialog + " module-viewer"}
         style={{ "--accent": `var(--${selected.colour})` }}
         aria-labelledby="loaded-question"
         aria-describedby={["growth-lab","big-game"].includes(selected.id) ? "loaded-description access-note" : "loaded-description"}
@@ -161,12 +181,14 @@ export function ModuleBay() {
           if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePreview();
         }}
       >
-        <div className={styles.viewerTop} data-viewer-controls>
-          <button ref={backButton} className={styles.backButton} type="button" onClick={closePreview}><span aria-hidden="true">&#8592;</span> Back to Modules</button>
-          <button className={styles.closeButton} type="button" aria-label="Close loaded console preview" onClick={closePreview}>&#215;</button>
+        <div className="viewer housing">
+        <div className="shell-face" aria-hidden="true" />
+        <div className="viewer-head" data-viewer-controls>
+          <span>{selected.name}</span><RecessedMarks />
+          <PrecisionKey label="Close loaded console preview" className="viewer-close" icon="close" iconOnly onClick={closePreview} />
         </div>
-        <div className={styles.viewerBody}>
-          <div ref={art} className={styles.loadedArt} data-module-stage data-preview-module={selected.id}>
+        <div className={styles.viewerBody + " viewer-insert"}>
+          <div ref={art} className={styles.loadedArt + " viewer-stage original-viewer-stage"} data-module-stage data-preview-module={selected.id}>
             {selectedId === "big-game" ? <BigGameInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "tuesday-type" ? <TuesdayTypeInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "dream-life" ? <YourNumberInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "help" ? <HecsInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "growth-lab" ? <GrowthLabInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : <>
             <Image id="loaded-image" className={styles.loadedStill} src={moduleMotion[selected.id].fallback} alt={`${selected.name} cartridge loaded into the ATN-01 Life Console`} width={1280} height={960} unoptimized />
             <div className={styles.sourcePlane} data-source-plane style={{
@@ -193,12 +215,15 @@ export function ModuleBay() {
             </div>
             </>}
           </div>
-          <div className={styles.loadedCopy}>
+          <div className="viewer-copy">
+            <p className="kicker"><i aria-hidden="true" />{accessLabel[selected.id]}</p>
             <h3 id="loaded-question">{selected.question.join(" ")}</h3>
             <p id="loaded-description">{selected.description.join(" ")}</p>
-            {selected.id === "growth-lab" ? <p id="access-note" className={styles.accessNote}>Private beta. Access is for invited accounts.</p> : selected.id === "big-game" ? <p id="access-note" className={styles.accessNote}>Private preview. Access is for invited ATN accounts.</p> : null}
-            <a id="open-module" className={`${styles.openButton} ${selected.colour === "blue" || selected.colour === "purple" ? styles.lightText : ""}`} href={selected.href} target="_blank" rel="noopener noreferrer" onClick={sound.cancel}>{selected.open} <span aria-hidden="true">&#8599;</span></a>
+            {selected.id === "growth-lab" ? <p id="access-note" className="viewer-note">Private beta. Access is for invited accounts.</p> : selected.id === "big-game" ? <p id="access-note" className="viewer-note">Private preview. Access is for invited ATN accounts.</p> : null}
+            <PrecisionKey hero id="open-module" className={"product-key" + (selected.colour === "blue" || selected.colour === "purple" ? " light-key" : "")} label={selected.open} icon="diagonal" href={selected.href} target="_blank" rel="noopener noreferrer" onClick={sound.cancel} />
+            <button ref={backButton} className={styles.backButton + " back-key"} type="button" onClick={closePreview}><ArrowLeft size={16} aria-hidden="true" /> Back to modules</button>
           </div>
+        </div>
         </div>
       </dialog>
     </section>

@@ -6,6 +6,7 @@ import { useId, useRef, useState } from "react";
 import styles from "./PrecisionPublicHeader.module.css";
 
 const icons = {
+  up: <path d="M12 20V4m-6 6 6-6 6 6" />,
   down: <path d="M12 4v16m-6-6 6 6 6-6" />,
   diagonal: <path d="M7 17 17 7M7 7h10v10" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
@@ -27,13 +28,14 @@ function Icon({ name }) {
   );
 }
 
-export function PrecisionKey({ label, icon, href, hero = false, tone = "cream", iconOnly = false, blueIcon = false, ...props }) {
+export function PrecisionKey({ label, icon, href, hero = false, tone = "cream", iconOnly = false, blueIcon = false, className: extraClass, ...props }) {
   const className = [
     styles.key,
     hero && styles["hero-key"],
     hero && styles.theme,
     tone !== "cream" && styles[`face-${tone}`],
     iconOnly && styles["icon-only"],
+    extraClass,
   ].filter(Boolean).join(" ");
   const text = <span className={styles["key-text"]}>{label}</span>;
   const well = <span className={`${styles.recess}${blueIcon ? ` ${styles["blue-icon"]}` : ""}`}><Icon name={icon} /></span>;

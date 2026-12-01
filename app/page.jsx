@@ -4,7 +4,7 @@ import { ClosingCTA, SiteFooter } from "@/components/homepage/SiteEnding";
 import { PrecisionKey, PrecisionPublicHeader, PrecisionQuietLink } from "@/components/PrecisionPublicHeader";
 import { HeroConsole } from "@/components/homepage/HeroConsole";
 import { HomepageScrollMotion } from "@/components/homepage/HomepageScrollMotion";
-import styles from "./HomepageHero.module.css";
+import "./HomepageV3.css";
 
 const homepageTitle = "All That’s Next | Life Design for Ages 16–19";
 const homepageDescription =
@@ -51,44 +51,36 @@ export default function Home() {
 
       <PrecisionPublicHeader />
 
+      <div className="atn-home-v3">
       <main id="main-content">
-        <section className={styles.hero} id="top">
-          <div className={styles.layout}>
-            <div className={styles.copy}>
-              <div className={styles.intro}>
-                <p className={styles.eyebrow}>Your life. Your next move.</p>
-                <h1>School ends.<br /><span>Then what?</span></h1>
-              </div>
-              <div className={styles.supportingCopy}>
-                <p className={styles.statement}>
-                  Everyone asks what you want to be.<br />
-                  Nobody asks how you want to live.
-                </p>
-                <p className={styles.support}>
-                  Start there.<br />Find your direction.<br />Make a move.
-                </p>
-              </div>
-              <div className={styles.actions}>
+        <section className="front" id="top" aria-labelledby="hero-title">
+          <div className="hero-inner wrap">
+            <div className="front-copy">
+              <p className="kicker hero-kicker">Your life. Your next move.</p>
+              <h1 id="hero-title">School ends.<br /><span>Then what?</span></h1>
+              <p className="hero-lead">Everyone asks what you want to be.<br className="wide-break" />{" "}Nobody asks how you want to live.</p>
+              <p className="hero-support">Start there.<br />Find your direction.<br />Make a move.</p>
+              <div className="hero-actions">
                 <PrecisionKey hero label="Choose your next move" icon="down" tone="mint" href="#modules" />
-                <PrecisionQuietLink href="#founder">Why All That&apos;s Next</PrecisionQuietLink>
+                <PrecisionQuietLink href="#why">Why All That&apos;s Next</PrecisionQuietLink>
               </div>
             </div>
-            <div className={styles.showcase}>
-              <div className={styles.journey} aria-label="How the Life Console works">
-                {[
-                  ["blue", "Pick a focus"],
-                  ["mint", "Load a module"],
-                  ["pink", "Make a move"],
-                  ["yellow", "Learn. Go again."],
-                ].map(([colour, label]) => (
-                  <div key={colour}>
-                    <span className={styles.marker} style={{ backgroundColor: `var(--${colour})` }} aria-hidden="true" />
-                    <p>{label}</p>
-                  </div>
-                ))}
-              </div>
-              <HeroConsole className={styles.console} />
+            <div className="front-device">
+              <HeroConsole className="hero-console" />
+              <div className="device-caption"><span className="device-line" aria-hidden="true" /><span>One life. More possibilities.</span><span className="device-line" aria-hidden="true" /></div>
             </div>
+          </div>
+          <div className="process wrap" aria-label="How the Life Console works">
+            {[
+              ["blue", "Pick a focus", "Start with a question."],
+              ["mint", "Load a module", "Explore the right tool."],
+              ["pink", "Make a move", "Put it into practice."],
+              ["yellow", "Learn. Go again.", "Keep building your life."],
+            ].map(([colour, label, detail]) => (
+              <div className="process-step" key={colour} style={{ "--accent": `var(--${colour})` }}>
+                <span className="process-mark" aria-hidden="true" /><b>{label}</b><span>{detail}</span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -100,6 +92,7 @@ export default function Home() {
       </main>
 
       <SiteFooter />
+      </div>
       <HomepageScrollMotion />
     </div>
   );
