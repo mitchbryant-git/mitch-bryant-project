@@ -1,8 +1,6 @@
-import { ATN_LOGO } from '@/config/brand';
-import Image from 'next/image';
 import Link from 'next/link';
 import styles from './ArticlePage.module.css';
-import { HeaderPageLinks } from './HeaderPageLinks';
+import { PrecisionPublicHeader } from './PrecisionPublicHeader';
 
 function InlineCopy({ text, primaryAction = false }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
@@ -29,10 +27,7 @@ export function ArticlePage({ article }) {
   return <div className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <a className="skip-link" href="#article-content">Skip to content</a>
-    <header className={styles.header}>
-      <Link href="/" aria-label="All That's Next home"><Image src={ATN_LOGO} unoptimized alt="All That's Next" width={1651} height={324} className={styles.logo} priority /></Link>
-      <div className={styles.headerActions}><nav aria-label="Primary navigation"><Link href="/#modules">Tools</Link></nav><HeaderPageLinks currentPage={article.slug} /></div>
-    </header>
+    <PrecisionPublicHeader variant="article" currentPage={article.slug} />
     <main id="article-content" className={styles.main}>
       <p className={styles.label}>{article.label}</p>
       <h1>{article.blocks[0].heading}</h1>

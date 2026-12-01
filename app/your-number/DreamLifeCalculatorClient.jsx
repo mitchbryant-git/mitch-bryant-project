@@ -1,8 +1,6 @@
 "use client";
 
-import { ATN_LOGO } from '@/config/brand';
-
-import Image from "next/image";
+import { PrecisionKey, PrecisionPublicHeader } from "@/components/PrecisionPublicHeader";
 import YourNumberConsole from "./YourNumberConsole";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -16,7 +14,6 @@ import {
   GraduationCap,
   HandHeart,
   Heart,
-  HelpCircle,
   Home,
   Info,
   Lightbulb,
@@ -24,13 +21,11 @@ import {
   PawPrint,
   PiggyBank,
   Plus,
-  RotateCcw,
   Share2,
   ShoppingBag,
   Smartphone,
   Sparkles,
   Trash2,
-  TrendingUp,
   Utensils,
   WalletCards,
   X,
@@ -882,23 +877,12 @@ export default function DreamLifeCalculatorClient() {
         Skip to planner
       </a>
 
-      <header className={styles.toolbar}>
-        <Link className={styles.brand} href="/">
-          <Image className={styles.atnLockup} src={ATN_LOGO} unoptimized alt="All That's Next" width={1651} height={324} priority />
-        </Link>
-
-        <div className={styles.toolbarActions}>
-          <button className={styles.iconButton} onClick={resetAll} type="button" aria-label="Reset calculator">
-            <RotateCcw size={17} />
-          </button>
-          <button className={styles.iconButton} onClick={() => setShowHelp(true)} type="button" aria-label="How this calculator works">
-            <HelpCircle size={19} />
-          </button>
-          <button className={styles.shareButton} onClick={() => setShowShare(true)} type="button">
-            <Share2 size={16} /> Share
-          </button>
-        </div>
-      </header>
+      <PrecisionPublicHeader
+        variant="number"
+        onShare={() => setShowShare(true)}
+        onReset={resetAll}
+        onHelp={() => setShowHelp(true)}
+      />
 
       <main className={styles.main}>
         <section className={`${styles.hero} ${styles.heroDepth}`}>
@@ -914,12 +898,8 @@ export default function DreamLifeCalculatorClient() {
               want, price it honestly, then see the income that could support it.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#dream-planner">
-                Know my number <TrendingUp size={16} />
-              </a>
-              <button className={`${styles.secondaryButton} ${styles.heroHelpButton}`} onClick={() => setShowHelp(true)} type="button">
-                How it works <span aria-hidden="true">?</span>
-              </button>
+              <PrecisionKey hero label="Know my number" icon="down" tone="purple" href="#dream-planner" />
+              <PrecisionKey hero label="How it works" icon="help" onClick={() => setShowHelp(true)} />
             </div>
           </div>
 

@@ -170,7 +170,8 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  align-items: center;
+  gap: 12px;
   margin-top: 1.8rem;
 }
 
@@ -1132,6 +1133,7 @@
   }
 }
 
+@media (max-width: 720px) { .heroActions { gap: 8px; } }
 @media (max-width: 680px) {
   .toolbar {
     min-height: 68px;
@@ -1154,11 +1156,6 @@
 
   .hero h1 {
     font-size: clamp(34px, 9.5vw, 54px);
-  }
-
-  .heroActions {
-    align-items: stretch;
-    flex-direction: column;
   }
 
   .sectionHeader {
@@ -1301,25 +1298,6 @@
   .shareButton { padding: 8px; }
 }
 
-/* Match the HECS help action dimensions without changing calculator buttons. */
-.heroActions .heroHelpButton {
-  min-height: 50px;
-  gap: 18px;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  box-shadow: 4px 4px 0 var(--dl-pink);
-}
-.heroActions .heroHelpButton:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--dl-pink);
-}
-.heroActions .heroHelpButton:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-
 /* A native button covers the header; help and rename remain independent controls. */
 .categoryTrigger {
   position: relative;
@@ -1391,8 +1369,6 @@
   .heroDepth .heroStripes span { width:25px; height:9px; }
 }
 @media(max-width:800px) { .heroDepth .heroCopy { min-height:27rem; } }
-/* Keep the live mobile actions' exact widths despite the new copy gutters. */
-@media(max-width:680px) { .heroDepth .heroActions { width:calc(100vw - 76px); } }
 @media(max-width:540px) {
   .heroBody { width:calc(100% - 32px); gap:15px; padding:9px 0 34px; }
   .heroDepth .heroVisual { width:calc(100% + 12px); max-width:calc(100vw - 20px); }

@@ -1,9 +1,7 @@
-import { ATN_LOGO } from '@/config/brand';
-import Image from "next/image";
 import { ModuleBay } from "@/components/homepage/ModuleBay";
 import { WhyATN } from "@/components/homepage/WhyATN";
 import { ClosingCTA, SiteFooter } from "@/components/homepage/SiteEnding";
-import { HeaderPageLinks } from "@/components/HeaderPageLinks";
+import { PrecisionKey, PrecisionPublicHeader, PrecisionQuietLink } from "@/components/PrecisionPublicHeader";
 import { HeroConsole } from "@/components/homepage/HeroConsole";
 import { HomepageScrollMotion } from "@/components/homepage/HomepageScrollMotion";
 import styles from "./HomepageHero.module.css";
@@ -51,26 +49,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className={`site-header ${styles.header}`}>
-        <a className="brand-lockup" href="#top" aria-label="All That’s Next home">
-          <Image
-            src={ATN_LOGO} unoptimized
-            alt="All That’s Next"
-            width={1651}
-            height={324}
-            priority
-            className="brand-lockup__image brand-lockup__image--wide"
-          />
-        </a>
-
-        <nav className="site-nav" aria-label="Primary navigation">
-          <a href="#modules">Modules</a>
-          <a href="#method">The method</a>
-          <a href="#why">Why ATN</a>
-        </nav>
-
-        <HeaderPageLinks />
-      </header>
+      <PrecisionPublicHeader />
 
       <main id="main-content">
         <section className={styles.hero} id="top">
@@ -90,12 +69,8 @@ export default function Home() {
                 </p>
               </div>
               <div className={styles.actions}>
-                <a className={styles.primary} href="#modules">
-                  Choose your next move <span aria-hidden="true">&#8595;</span>
-                </a>
-                <a className={styles.founderLink} href="#founder">
-                  Why All That&apos;s Next <span aria-hidden="true">&#8599;</span>
-                </a>
+                <PrecisionKey hero label="Choose your next move" icon="down" tone="mint" href="#modules" />
+                <PrecisionQuietLink href="#founder">Why All That&apos;s Next</PrecisionQuietLink>
               </div>
             </div>
             <div className={styles.showcase}>
