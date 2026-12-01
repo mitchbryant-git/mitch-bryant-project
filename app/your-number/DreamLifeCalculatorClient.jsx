@@ -1252,8 +1252,8 @@ export default function DreamLifeCalculatorClient() {
               <p className={styles.shareFoot}>{taxMode === "ato" ? `FY ${TAX_YEAR} settings` : `${simpleRate}% combined deduction rate`}<br />Planning estimate only<br /><b>ALLTHATSNEXT.COM/YOUR-NUMBER</b></p>
             </div>
             <div className={styles.modalActions}>
-              <PrecisionKey className={styles.dialogKey} label={shareNotice || "Share summary"} icon="share" tone="mint" onClick={shareSummary} />
-              <PrecisionKey className={styles.dialogKey} label="Done" icon="close" onClick={() => setShowShare(false)} />
+              <PrecisionKey className={styles.dialogKey} label={shareNotice || "Share summary"} icon={<Share2 aria-hidden="true" />} tone="mint" onClick={shareSummary} />
+              <PrecisionKey className={styles.dialogKey} label="Done" onClick={() => setShowShare(false)} />
             </div>
             <p className={styles.modalNote}>You can also screenshot the card. No private budget data is uploaded.</p>
         </CalculatorDialog>
@@ -1297,14 +1297,14 @@ export default function DreamLifeCalculatorClient() {
                 </div>
               ))}
             </div>
-            <PrecisionKey className={`${styles.dialogKey} ${styles.dialogFullKey}`} label="Start building" icon="right" tone="mint" onClick={() => setShowHelp(false)} />
+            <PrecisionKey className={`${styles.dialogKey} ${styles.dialogFullKey}`} label="Start building" tone="mint" onClick={() => setShowHelp(false)} />
         </CalculatorDialog>
       ) : null}
       {showReset && <CalculatorDialog id="reset-title" title="Reset calculator" icon={Trash2} onClose={() => setShowReset(false)}>
         <p>Reset every category and setting to the starter values?</p>
         <div className={styles.modalActions}>
-          <PrecisionKey className={styles.dialogKey} label="Cancel" icon="close" onClick={() => setShowReset(false)} />
-          <PrecisionKey className={`${styles.dialogKey} ${styles.dialogResetKey}`} label="Reset" icon="reset" onClick={resetAll} />
+          <PrecisionKey className={styles.dialogKey} label="Cancel" onClick={() => setShowReset(false)} />
+          <PrecisionKey className={`${styles.dialogKey} ${styles.dialogResetKey}`} label="Reset" onClick={resetAll} />
         </div>
       </CalculatorDialog>}
     </div>

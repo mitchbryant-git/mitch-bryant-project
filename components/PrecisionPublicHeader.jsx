@@ -38,7 +38,7 @@ export function PrecisionKey({ label, icon, href, hero = false, tone = "cream", 
     extraClass,
   ].filter(Boolean).join(" ");
   const text = <span className={styles["key-text"]}>{label}</span>;
-  const well = <span className={`${styles.recess}${blueIcon ? ` ${styles["blue-icon"]}` : ""}`}><Icon name={icon} /></span>;
+  const well = icon ? <span className={`${styles.recess}${blueIcon ? ` ${styles["blue-icon"]}` : ""}`}>{typeof icon === "string" ? <Icon name={icon} /> : icon}</span> : null;
   const contents = hero ? <>{text}{well}</> : <>{well}{text}</>;
   return href
     ? <a className={className} href={href} aria-label={label} {...props}>{contents}</a>
