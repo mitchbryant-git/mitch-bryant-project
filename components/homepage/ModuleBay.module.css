@@ -463,3 +463,8 @@
 
 .dialog[data-preview-layout="settled"] .loadingCanvas { transition: top 160ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .dialog[data-preview-layout="settled"] .loadingCanvas { transition: none; } }
+
+.insertionPreparation {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #4b4b47; font-size: .875rem; font-weight: 700;
+}

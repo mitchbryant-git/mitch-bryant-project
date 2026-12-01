@@ -1,11 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { BigGameInsertion } from "./BigGameInsertion";
-import { TuesdayTypeInsertion } from "./TuesdayTypeInsertion";
-import { YourNumberInsertion } from "./YourNumberInsertion";
-import { HecsInsertion } from "./HecsInsertion";
-import { GrowthLabInsertion } from "./GrowthLabInsertion";
+import { CartridgeInsertion, insertionFolders } from "./CartridgeInsertion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { modules } from "@/config/modules";
 import { moduleMotion } from "@/config/module-motion";
@@ -37,10 +33,16 @@ export function ModuleBay() {
   const opening = useRef(false);
   const pointerOpening = useRef(false);
   const openedAt = useRef(0);
+  const activation = useRef(null);
   const art = useRef(null);
   const status = useRef(null);
   const sound = useCartridgeSound();
   const armSound = sound.arm;
+  const startSound = useCallback(() => {
+    const event = activation.current;
+    activation.current = null;
+    if (event) armSound(event);
+  }, [armSound]);
   const { start: startInsertion, stop: stopInsertion, fit: fitInsertion } = useModuleInsertion(dialog, art, status, sound.sync, sound.cancel);
   const selected = presentation.find((module) => module.id === selectedId) ?? presentation[0];
   const frame = moduleFraming.modules[selected.id];
@@ -54,14 +56,17 @@ export function ModuleBay() {
     if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
     backButton.current?.focus({ preventScroll: true });
-    status.current.textContent = `${presentation.find((module) => module.id === selectedId).name} console preview selected.`;
-    if (!["big-game", "tuesday-type", "dream-life", "help", "growth-lab"].includes(selectedId)) startInsertion(selectedId, presentation.find((module) => module.id === selectedId).name);
+    fitInsertion();
+    if (!insertionFolders[selectedId]) {
+      startSound();
+      startInsertion(selectedId, presentation.find((module) => module.id === selectedId).name);
+    }
     return () => {
       stopInsertion("closed");
       document.body.style.overflow = previousOverflow;
       if (panel.open) panel.close();
     };
-  }, [selectedId, startInsertion, stopInsertion]);
+  }, [selectedId, fitInsertion, startInsertion, startSound, stopInsertion]);
 
   const selectModule = useCallback((module, event, opener = event.currentTarget) => {
     if (opening.current || dialog.current.open) return;
@@ -69,9 +74,9 @@ export function ModuleBay() {
     openedAt.current = performance.now();
     pointerOpening.current = event.detail > 0;
     originButton.current = opener;
-    armSound(event.nativeEvent ?? event);
+    activation.current = event.nativeEvent ?? event;
     setSelectedId(module.id);
-  }, [armSound]);
+  }, []);
 
   useEffect(() => {
     const method = document.getElementById("method");
@@ -92,6 +97,7 @@ export function ModuleBay() {
     if (dialog.current?.open) return;
     stopInsertion("closed");
     opening.current = false;
+    activation.current = null;
     setSelectedId(null);
     originButton.current?.focus({ preventScroll: true });
     status.current.textContent = "Cartridges ready. Choose your next move.";
@@ -189,7 +195,7 @@ export function ModuleBay() {
         </div>
         <div className={styles.viewerBody + " viewer-insert"}>
           <div ref={art} className={styles.loadedArt + " viewer-stage original-viewer-stage"} data-module-stage data-preview-module={selected.id}>
-            {selectedId === "big-game" ? <BigGameInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "tuesday-type" ? <TuesdayTypeInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "dream-life" ? <YourNumberInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "help" ? <HecsInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : selectedId === "growth-lab" ? <GrowthLabInsertion dialog={dialog} art={art} status={status} syncSound={sound.sync} cancelSound={sound.cancel} onLayout={fitInsertion} /> : <>
+            {selectedId && insertionFolders[selectedId] ? <CartridgeInsertion key={selectedId} moduleId={selectedId} name={selected.name} dialog={dialog} art={art} status={status} startSound={startSound} cancelSound={sound.cancel} onLayout={fitInsertion} /> : <>
             <Image id="loaded-image" className={styles.loadedStill} src={moduleMotion[selected.id].fallback} alt={`${selected.name} cartridge loaded into the ATN-01 Life Console`} width={1280} height={960} unoptimized />
             <div className={styles.sourcePlane} data-source-plane style={{
               width: `${frame.scale * 100}%`,
