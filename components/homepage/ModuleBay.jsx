@@ -145,7 +145,7 @@ export function ModuleBay() {
               <div className="shell-face" aria-hidden="true" />
               <header className="module-cap"><span className="module-name">{module.name}</span><RecessedMarks /></header>
               <div className="module-insert">
-                <a className={styles.artStage + " product-art original-stage"} data-module={module.id} href={module.href} aria-label={"Preview " + module.name} aria-haspopup="dialog" aria-controls="loaded-module" onClick={open}>
+                <a className={styles.artStage + " product-art original-stage"} data-module={module.id} style={{ "--stage-photo": `url(${module.cartridgeImage})`, "--stage-photo-ratio": module.width / module.height }} href={module.href} aria-label={"Preview " + module.name} aria-haspopup="dialog" aria-controls="loaded-module" onClick={open}>
                   <AnimatedCartridge className={styles.cartridgeArt + " original-cartridge"} src={module.cartridgeImage} motion={module.cartridgeMotion} alt={"Original " + module.name + " cartridge"} width={module.width} height={module.height} />
                   <span className="product-state">{accessLabel[module.id]}</span>
                 </a>

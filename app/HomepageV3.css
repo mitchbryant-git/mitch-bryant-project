@@ -469,15 +469,19 @@
   --stage-art-height: min(105cqw, 99cqh);
   background: #fff;
 }
+/* Reuse the photographed contact shadow; neutral white disappears on the stage. */
 .atn-home-v3 .original-stage::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: calc(50% + var(--stage-art-height) * .386);
-  width: calc(var(--stage-art-height) * .54);
-  height: calc(var(--stage-art-height) * .07);
+  top: 50%;
+  width: calc(var(--stage-art-height) * var(--stage-photo-ratio));
+  height: var(--stage-art-height);
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, #11141165 0%, #11141135 43%, transparent 73%);
+  background: var(--stage-photo) center / 100% 100% no-repeat;
+  filter: grayscale(1) brightness(1.17);
+  mask-image: radial-gradient(ellipse 46% 10% at 50% 89%, #000 53%, transparent 98%);
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 .atn-home-v3 .original-stage::after { display: none; }
