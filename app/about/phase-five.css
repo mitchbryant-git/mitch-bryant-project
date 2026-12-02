@@ -245,22 +245,33 @@
 }
 
 :where(.phase-five--about) main .housing::before,
-:where(.phase-five--about) main .housing::after {
+:where(.phase-five--about) main .housing::after,
+:where(.phase-five--about) main .shell-face {
     content: '';
     position: absolute;
-    z-index: -1;
+    pointer-events: none;
     clip-path: polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))
 }
 
 :where(.phase-five--about) main .housing::before {
     inset: 0;
+    z-index: -3;
     background: linear-gradient(145deg,#ffffffe0,transparent 24%,transparent 65%,#1114117a),var(--edge)
 }
 
 :where(.phase-five--about) main .housing::after {
-    inset: 2px;
-    --cut: 16px;
+    inset: 1.3px;
+    --cut: 17px;
+    z-index: -2;
     background: linear-gradient(145deg,color-mix(in srgb,var(--face) 36%,white),color-mix(in srgb,var(--face) 86%,white) 17%,var(--face) 55%,color-mix(in srgb,var(--face) 78%,var(--ink)) 91%,color-mix(in srgb,var(--face) 58%,white))
+}
+
+/* Keep the approved brand face solid; rim treatments only show at the bevel. */
+:where(.phase-five--about) main .shell-face {
+    inset: 3.5px;
+    --cut: 15px;
+    z-index: -1;
+    background: var(--face)
 }
 
 :where(.phase-five--about) main .cap {

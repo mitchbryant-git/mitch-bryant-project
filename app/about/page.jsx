@@ -21,6 +21,7 @@ export default function Page() {
             </div>
           </div>
           <article className="housing intro-housing">
+            <span className="shell-face" aria-hidden="true" />
             <div className="cap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg></span>Meet the founder<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
             <div className="insert">
@@ -41,6 +42,7 @@ export default function Page() {
       </div>
       <div className="story-grid">
         <article className="housing" style={{"--face": "var(--blue)"}}>
+          <span className="shell-face" aria-hidden="true" />
           <div className="cap whitecap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z" /></svg></span>The first choice<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div className="insert">
@@ -49,6 +51,7 @@ export default function Page() {
           </div>
         </article>
         <article className="housing" style={{"--face": "var(--pink)"}}>
+          <span className="shell-face" aria-hidden="true" />
           <div className="cap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V3h8v4M3 13h18" /></svg></span>The reality<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div className="insert">
@@ -57,6 +60,7 @@ export default function Page() {
           </div>
         </article>
         <article className="housing" style={{"--face": "var(--mint)"}}>
+          <span className="shell-face" aria-hidden="true" />
           <div className="cap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4v16M5 9c9 0 13-3 13-6M5 15c9 0 13 3 13 6" /></svg></span>A different direction<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div className="insert">
@@ -66,6 +70,7 @@ export default function Page() {
         </article>
       </div>
       <article className="housing comparison">
+        <span className="shell-face" aria-hidden="true" />
         <div className="cap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4v16M5 9c9 0 13-3 13-6M5 15c9 0 13 3 13 6" /></svg></span>Same guy. Different Tuesday.<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <div className="insert">
@@ -86,6 +91,7 @@ export default function Page() {
     </section>
     <section className="wrap section" id="vision">
       <article className="housing vision">
+        <span className="shell-face" aria-hidden="true" />
         <div className="cap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></span>What we&apos;re building<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <div className="insert">
@@ -110,6 +116,7 @@ export default function Page() {
     </section>
     <section className="wrap section" id="commitments">
       <article className="housing promise">
+        <span className="shell-face" aria-hidden="true" />
         <div className="cap whitecap"><span className="recess"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21 4 13C-1 7 6 1 12 7c6-6 13 0 8 6Z" /></svg></span>What you can expect from us<span className="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <div className="insert">
