@@ -1,0 +1,37 @@
+/* Shared public-page shell. Product layouts and material treatments are scoped below it. */
+.phase-five {
+  --blue: #0068d8;
+  --mint: #08d8b8;
+  --pink: #f84878;
+  --yellow: #f8d018;
+  --purple: #7a3cff;
+  --cream: #e8d8d0;
+  --ink: #111411;
+  --white: #fff;
+  --mast: #f3eee1;
+  --paper: #f4eae1;
+  --body: var(--font-instrument-sans), Arial, sans-serif;
+  --display: var(--font-anybody), 'Arial Black', Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.6 var(--body);
+}
+.phase-five-masthead { position: sticky; top: 0; z-index: 30; }
+.phase-five-footer { background: var(--mast); padding: 26px 0; border-top: 1px solid var(--ink); }
+.phase-five-footer-inner { width: min(1228px, calc(100% - 64px)); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.phase-five-footer-inner img { display: block; width: 190px; height: auto; }
+.phase-five-footer-inner nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.phase-five-footer-inner nav a:hover { text-decoration: underline; }
+.phase-five-footer-inner a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.phase-five-footer-inner small { font-size: 12px; color: #655e56; }
+.phase-five .phase5-cta { white-space: normal; text-align: left; }
+@media (max-width: 700px) {
+  .phase-five-footer-inner { width: calc(100% - 30px); gap: 14px; }
+  .phase-five-footer-inner nav { gap: 12px; }
+}
+@media (max-width: 360px) {
+  .phase-five-footer-inner { width: calc(100% - 24px); }
+}
+
+
+.phase-five { --cut: 18px; }

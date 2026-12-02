@@ -1,0 +1,364 @@
+/* Scoped layout and material geometry from the founder-approved Phase 5 reference. */
+
+:where(.phase-five--guide) main button,
+:where(.phase-five--guide) main a { color: inherit; font: inherit; }
+
+:where(.phase-five--guide) main button { cursor: pointer; }
+
+:where(.phase-five--guide) main a { text-decoration: none; }
+
+:where(.phase-five--guide) main h1,
+:where(.phase-five--guide) main h2,
+:where(.phase-five--guide) main p { margin: 0; }
+
+:where(.phase-five--guide) main h1,
+:where(.phase-five--guide) main h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+
+:where(.phase-five--guide) main button:focus-visible,
+:where(.phase-five--guide) main a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+:where(.phase-five--guide) main .eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; color: #615c55; }
+
+:where(.phase-five--guide) main .quiet:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+:where(.phase-five--guide) main .recess { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 6px; background: #1114110b; border: 1px solid #11141129; box-shadow: inset 0 2px 3px #11141127,inset 0 -1px #ffffff82; }
+
+:where(.phase-five--guide) main .recess svg { width: 17px; height: 17px; }
+
+:where(.phase-five--guide) main .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+:where(.phase-five--guide) main .quiet { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+
+:where(.phase-five--guide) main .quiet svg { color: var(--mint); width: 16px; }
+
+:where(.phase-five--guide) main .stripes { display: flex; gap: 4px; flex: none; margin-left: auto; padding: 3px 6px; }
+
+:where(.phase-five--guide) main .stripes i { display: block; background: #11141122; box-shadow: inset 1px 1px 2px #11141145,inset -1px -1px #ffffff70; transform: skew(-27deg); width: 9px; height: 18px; }
+
+@media (max-width:720px) {
+ :where(.phase-five--guide) main .hero-actions { gap: 8px; }
+
+ :where(.phase-five--guide) main .quiet { font-size: 13px; } }
+
+:where(.phase-five--guide) main .wrap { width: min(1228px,calc(100% - 64px)); margin: auto; }
+
+:where(.phase-five--guide) main h1,
+:where(.phase-five--guide) main h2,
+:where(.phase-five--guide) main h3 { font-family: var(--display); font-weight: 850; letter-spacing: -.045em; line-height: 1.05; }
+
+:where(.phase-five--guide) main h3 { margin: 0; }
+
+:where(.phase-five--guide) main p { margin: 0; }
+
+:where(.phase-five--guide) main .section { margin: 64px auto; }
+
+:where(.phase-five--guide) main .eyebrow { font-size: 12px; letter-spacing: .11em; font-weight: 800; text-transform: uppercase; display: flex; gap: 10px; align-items: center; color: inherit; }
+
+:where(.phase-five--guide) main .mark { width: 24px; height: 9px; transform: skew(-26deg); display: inline-block; background: var(--mint); flex: none; }
+
+:where(.phase-five--guide) main .phase5-hero { background: var(--ink); color: var(--white); padding: 53px 0 46px; }
+
+:where(.phase-five--guide) main .hero-grid { display: grid; grid-template-columns: 1.45fr .75fr; gap: 48px; align-items: center; }
+
+:where(.phase-five--guide) main .phase5-hero h1 { font-size: clamp(46px,5.2vw,79px); line-height: .99; letter-spacing: -.055em; margin: 23px 0 23px; }
+
+:where(.phase-five--guide) main .phase5-hero h1 span { display: block; color: var(--mint); margin-top: 7px; }
+
+:where(.phase-five--guide) main .phase5-hero .lead { color: #e8d8d0; font-size: 20px; max-width: 640px; line-height: 1.55; }
+
+:where(.phase-five--guide) main .phase5-hero .eyebrow { color: var(--mint); }
+
+:where(.phase-five--guide) main .hero-actions { margin-top: 26px; }
+
+:where(.phase-five--guide) main .housing { --face: var(--blue); --edge: color-mix(in srgb,var(--face) 56%,var(--ink)); position: relative; isolation: isolate; padding: 4px; filter: drop-shadow(0 3px 2px #11141127); min-width: 0; }
+
+:where(.phase-five--guide) main .housing::before,
+:where(.phase-five--guide) main .housing::after,
+:where(.phase-five--guide) main .shell-face { content: ''; position: absolute; pointer-events: none; z-index: -1; clip-path: polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut)); }
+
+:where(.phase-five--guide) main .housing::before { inset: 0; z-index: -3; background: linear-gradient(145deg,#ffffffe0,transparent 24%,transparent 65%,#1114117a),var(--edge); }
+
+:where(.phase-five--guide) main .housing::after { inset: 1.3px; --cut: 17px; z-index: -2; background: linear-gradient(145deg,color-mix(in srgb,var(--face) 36%,white),color-mix(in srgb,var(--face) 86%,white) 17%,var(--face) 55%,color-mix(in srgb,var(--face) 78%,var(--ink)) 91%,color-mix(in srgb,var(--face) 58%,white)); }
+
+:where(.phase-five--guide) main .shell-face { inset: 3.5px; --cut: 15px; z-index: -1; background: var(--face); background: linear-gradient(150deg,#ffffff26,transparent 38%,#11141118),var(--face); }
+
+:where(.phase-five--guide) main .cap { display: flex; gap: 10px; align-items: center; min-height: 59px; padding: 9px 13px 10px; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.035em; }
+
+:where(.phase-five--guide) main .cap .stripes { margin-left: auto; }
+
+:where(.phase-five--guide) main .cap .recess { width: 36px; height: 36px; background: color-mix(in srgb,var(--face) 81%,var(--ink)); border: 1px solid #11141155; box-shadow: inset 0 2px 4px #11141145,0 1px #ffffff70; }
+
+:where(.phase-five--guide) main .cap .recess svg { width: 21px; height: 21px; }
+
+:where(.phase-five--guide) main .whitecap { color: white; }
+
+:where(.phase-five--guide) main .insert { --inner: 13px; background: var(--paper); clip-path: polygon(var(--inner) 0,calc(100% - var(--inner)) 0,100% var(--inner),100% calc(100% - var(--inner)),calc(100% - var(--inner)) 100%,var(--inner) 100%,0 calc(100% - var(--inner)),0 var(--inner)); box-shadow: inset 0 1px 3px #11141142; color: var(--ink); padding: 26px; }
+
+:where(.phase-five--guide) main .heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 23px; }
+
+:where(.phase-five--guide) main .heading h2 { font-size: clamp(33px,3.6vw,54px); margin: 8px 0 0; }
+
+:where(.phase-five--guide) main .heading>p { max-width: 390px; font-size: 16px; color: #544c46; }
+
+:where(.phase-five--guide) main .closing { background: var(--ink); color: white; padding: 45px 0; }
+
+:where(.phase-five--guide) main .closing-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+
+:where(.phase-five--guide) main .closing h2 { font-size: clamp(32px,4vw,53px); max-width: 720px; }
+
+:where(.phase-five--guide) main .closing h2 span { color: var(--yellow); }
+
+:where(.phase-five--guide) main .closing p { color: var(--cream); margin-top: 12px; font-size: 18px; }
+
+:where(.phase-five--guide) main .closing .hero-actions { margin: 0; flex: none; display: flex; flex-direction: column; align-items: flex-start; }
+
+:where(.phase-five--guide) main .closing .quiet { color: white; }
+
+:where(.phase-five--guide) main .arrow { font-size: 21px; line-height: 1; }
+
+:where(.phase-five--guide) main .quiet { color: inherit; }
+
+:where(.phase-five--guide) main .quiet:hover { text-decoration: underline; }
+
+@media (max-width:900px) {
+ :where(.phase-five--guide) main .hero-grid { grid-template-columns: 1.2fr .85fr; gap: 25px; }
+
+ :where(.phase-five--guide) main .phase5-hero h1 { font-size: clamp(38px,6vw,61px); }
+
+ :where(.phase-five--guide) main .section { margin: 46px auto; } }
+
+@media (max-width:700px) {
+ :where(.phase-five--guide) main .wrap { width: calc(100% - 30px); }
+
+ :where(.phase-five--guide) main .phase5-hero { padding: 30px 0 26px; }
+
+ :where(.phase-five--guide) main .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+
+ :where(.phase-five--guide) main .phase5-hero h1 { font-size: clamp(40px,9.8vw,65px); margin: 15px 0 18px; line-height: 1.02; }
+
+ :where(.phase-five--guide) main .phase5-hero .lead { font-size: 17px; }
+
+ :where(.phase-five--guide) main .phase5-hero .eyebrow { font-size: 11px; }
+
+ :where(.phase-five--guide) main .section { margin: 39px auto; }
+
+ :where(.phase-five--guide) main .heading { display: block; }
+
+ :where(.phase-five--guide) main .heading>p { margin-top: 11px; }
+
+ :where(.phase-five--guide) main .closing { padding: 33px 0; }
+
+ :where(.phase-five--guide) main .closing-inner { display: block; }
+
+ :where(.phase-five--guide) main .closing .hero-actions { margin-top: 22px; }
+
+ :where(.phase-five--guide) main .closing p { font-size: 16px; }
+
+ :where(.phase-five--guide) main .cap { font-size: 18px; padding: 8px 9px; min-height: 53px; }
+
+ :where(.phase-five--guide) main .cap .stripes { padding-right: 4px; }
+
+ :where(.phase-five--guide) main .cap .stripes i { width: 7px; height: 15px; } }
+
+@media (max-width:360px) {
+ :where(.phase-five--guide) main .wrap { width: calc(100% - 24px); }
+
+ :where(.phase-five--guide) main .phase5-hero h1 { font-size: 37px; }
+
+ :where(.phase-five--guide) main .cap { font-size: 16px; }
+
+ :where(.phase-five--guide) main .cap .stripes { display: none; } }
+
+:where(.phase-five--guide) main .guide-hero { padding: 52px 0 53px; }
+
+:where(.phase-five--guide) main .guide-hero .hero-grid { grid-template-columns: 1.12fr .88fr; gap: 52px; }
+
+:where(.phase-five--guide) main .guide-hero h1 { font-size: clamp(47px,5.32vw,77px); margin: 17px 0 22px; line-height: .98; }
+
+:where(.phase-five--guide) main .guide-hero h1 span { color: var(--mint); margin-top: 10px; }
+
+:where(.phase-five--guide) main .guide-hero .hero-caption { color: #c3bab3; margin-top: 25px; padding-top: 17px; border-top: 1px solid #ffffff2c; font-size: 14px; font-weight: 700; max-width: 520px; }
+
+:where(.phase-five--guide) main .question-housing { --face: var(--blue); align-self: center; }
+
+:where(.phase-five--guide) main .question-housing .insert { padding: 9px; display: grid; gap: 7px; }
+
+:where(.phase-five--guide) main .question-key { display: grid; grid-template-columns: 38px minmax(0,1fr) 21px; gap: 12px; align-items: center; padding: 10px; min-height: 62px; background: linear-gradient(140deg,#fff9f2,#ece1d6); border: 1px solid #afa39b; border-radius: 7px; box-shadow: inset 0 1px #fff,inset 0 -2px #11141115; color: var(--ink); font-weight: 800; font-size: 15px; line-height: 1.25; transition: background .15s,transform .15s; }
+
+:where(.phase-five--guide) main .question-key:hover { background: #fff8ef; transform: translateX(1px); }
+
+:where(.phase-five--guide) main .question-key .qicon { width: 38px; height: 38px; background: var(--accent); }
+
+:where(.phase-five--guide) main .question-key:nth-child(1) .qicon,
+:where(.phase-five--guide) main .question-key:nth-child(3) .qicon { color: white; }
+
+:where(.phase-five--guide) main .question-key .qicon svg { width: 22px; height: 22px; }
+
+:where(.phase-five--guide) main .q-arrow svg { width: 20px; height: 20px; }
+
+:where(.phase-five--guide) main .guide-list .heading { margin-bottom: 24px; }
+
+:where(.phase-five--guide) main .guide-card { margin-bottom: 22px; scroll-margin-top: 18px; }
+
+:where(.phase-five--guide) main .guide-card .cap { min-height: 62px; gap: 12px; }
+
+:where(.phase-five--guide) main .guide-card .cap h2 { font-size: clamp(17px,2.15vw,25px); line-height: 1.16; letter-spacing: -.025em; }
+
+:where(.phase-five--guide) main .guide-num { font-size: 13px; font-variant-numeric: tabular-nums; opacity: .8; font-weight: 800; }
+
+:where(.phase-five--guide) main .guide-card .cap .recess { width: 37px; height: 37px; }
+
+:where(.phase-five--guide) main .guide-card .insert { padding: 26px; }
+
+:where(.phase-five--guide) main .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+
+:where(.phase-five--guide) main .guide-copy { padding: 5px 2px 4px 1px; }
+
+:where(.phase-five--guide) main .guide-copy h3 { font-size: clamp(24px,2.9vw,40px); line-height: 1.09; margin-bottom: 13px; max-width: 530px; }
+
+:where(.phase-five--guide) main .guide-copy>p { font-size: 17px; color: #423c37; line-height: 1.62; }
+
+:where(.phase-five--guide) main .example { margin-top: 23px; padding: 15px 0 0; border-top: 1px solid #11141130; }
+
+:where(.phase-five--guide) main .example strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+
+:where(.phase-five--guide) main .example p { font-size: 16px; color: #49423c; line-height: 1.55; }
+
+:where(.phase-five--guide) main .action-panel { background: var(--ink); color: white; min-width: 0; clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px); box-shadow: inset 0 2px 5px #0008; padding: 23px 24px; }
+
+:where(.phase-five--guide) main .action-panel .eyebrow { color: var(--face); font-size: 13px; }
+
+:where(.phase-five--guide) main .action-panel .mark { background: var(--face); }
+
+:where(.phase-five--guide) main .action-panel ol { list-style: none; padding: 0; margin: 13px 0 0; }
+
+:where(.phase-five--guide) main .action-panel li { display: grid; grid-template-columns: 29px minmax(0,1fr); gap: 11px; align-items: start; padding: 11px 0; border-bottom: 1px solid #ffffff22; font-size: 16px; line-height: 1.5; }
+
+:where(.phase-five--guide) main .action-panel .step-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; background: var(--face); color: var(--ink); font-size: 13px; font-weight: 850; box-shadow: inset 0 2px 2px #0004,inset 0 -1px #ffffff50; }
+
+:where(.phase-five--guide) main .guide-card:first-of-type .step-num,
+:where(.phase-five--guide) main .guide-card[style*="purple"] .step-num { color: white; }
+
+:where(.phase-five--guide) main .guide-card:first-of-type .action-panel .eyebrow { color: #82b8ff; }
+
+:where(.phase-five--guide) main .guide-card[style*="purple"] .action-panel .eyebrow { color: #c4a9ff; }
+
+:where(.phase-five--guide) main .action-note { font-size: 13px; line-height: 1.5; color: #d6ccc4; margin-top: 14px; }
+
+:where(.phase-five--guide) main .tool-row { border-top: 1px solid #11141130; margin-top: 22px; padding-top: 17px; display: flex; gap: 22px; justify-content: space-between; align-items: center; }
+
+:where(.phase-five--guide) main .tool-row p { font-size: 15px; color: #48413b; max-width: 610px; }
+
+:where(.phase-five--guide) main .no-tool { display: flex; align-items: center; gap: 10px; margin-top: 19px; padding-top: 15px; border-top: 1px solid #11141130; font-size: 14px; color: #48413b; font-weight: 700; }
+
+:where(.phase-five--guide) main .no-tool .mark { background: var(--face); }
+
+:where(.phase-five--guide) main .back-row { display: flex; justify-content: flex-end; }
+
+:where(.phase-five--guide) main .back-row .quiet { color: #005bbf; padding: 9px 0; }
+
+:where(.phase-five--guide) main .back-row svg { color: #005bbf; }
+
+:where(.phase-five--guide) main .closing h2 span { display: block; color: var(--mint); }
+
+:where(.phase-five--guide) main .guide-hero .hero-grid>* { min-width: 0; }
+
+:where(.phase-five--guide) main .guide-card:target { scroll-margin-top: 18px; }
+
+@media (max-width:1000px) {
+ :where(.phase-five--guide) main .guide-hero .hero-grid { gap: 25px; }
+
+ :where(.phase-five--guide) main .guide-hero h1 { font-size: clamp(44px,6vw,67px); }
+
+ :where(.phase-five--guide) main .guide-card .insert { padding: 21px; }
+
+ :where(.phase-five--guide) main .guide-grid { gap: 19px; }
+
+ :where(.phase-five--guide) main .action-panel { padding: 19px; }
+
+ :where(.phase-five--guide) main .question-key { gap: 8px; font-size: 14px; padding: 8px; }
+
+ :where(.phase-five--guide) main .question-housing .cap { font-size: 18px; }
+
+ :where(.phase-five--guide) main .question-housing .cap .stripes i { width: 7px; } }
+
+@media (max-width:700px) {
+ :where(.phase-five--guide) main .guide-hero { padding: 31px 0 27px; }
+
+ :where(.phase-five--guide) main .guide-hero .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+
+ :where(.phase-five--guide) main .guide-hero h1 { font-size: clamp(40px,10.4vw,65px); margin: 13px 0 15px; line-height: 1.01; }
+
+ :where(.phase-five--guide) main .guide-hero .hero-caption { margin-top: 18px; padding-top: 13px; font-size: 13px; }
+
+ :where(.phase-five--guide) main .guide-hero .wide-break { display: none; }
+
+ :where(.phase-five--guide) main .question-housing .insert { padding: 8px; }
+
+ :where(.phase-five--guide) main .question-key { min-height: 58px; font-size: 15px; }
+
+ :where(.phase-five--guide) main .guide-card .cap { gap: 9px; padding: 10px 9px; min-height: 58px; }
+
+ :where(.phase-five--guide) main .guide-card .cap .recess { width: 31px; height: 31px; }
+
+ :where(.phase-five--guide) main .guide-card .cap .recess svg { width: 19px; }
+
+ :where(.phase-five--guide) main .guide-card .cap h2 { font-size: 18px; flex: 1; }
+
+ :where(.phase-five--guide) main .guide-card .cap .stripes { display: none; }
+
+ :where(.phase-five--guide) main .guide-num { font-size: 12px; }
+
+ :where(.phase-five--guide) main .guide-card .insert { padding: 17px; }
+
+ :where(.phase-five--guide) main .guide-grid { grid-template-columns: 1fr; gap: 18px; }
+
+ :where(.phase-five--guide) main .guide-copy h3 { font-size: 29px; }
+
+ :where(.phase-five--guide) main .guide-copy>p { font-size: 16px; }
+
+ :where(.phase-five--guide) main .example { margin-top: 17px; padding-top: 12px; }
+
+ :where(.phase-five--guide) main .example p { font-size: 15px; }
+
+ :where(.phase-five--guide) main .action-panel { padding: 19px 17px; }
+
+ :where(.phase-five--guide) main .action-panel li { font-size: 15px; }
+
+ :where(.phase-five--guide) main .tool-row { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 17px; padding-top: 13px; }
+
+ :where(.phase-five--guide) main .no-tool { font-size: 13px; }
+
+ :where(.phase-five--guide) main .guide-card { margin-bottom: 17px; }
+
+ :where(.phase-five--guide) main .heading>p { font-size: 15px; }
+
+ :where(.phase-five--guide) main .guide-list .heading { margin-bottom: 19px; }
+
+ :where(.phase-five--guide) main .guide-card .cap .guide-num { display: none; } }
+
+@media (max-width:360px) {
+ :where(.phase-five--guide) main .guide-hero h1 { font-size: 37px; }
+
+ :where(.phase-five--guide) main .guide-card .insert { padding: 13px; }
+
+ :where(.phase-five--guide) main .guide-card .cap h2 { font-size: 16px; }
+
+ :where(.phase-five--guide) main .question-key { font-size: 14px; }
+
+ :where(.phase-five--guide) main .question-key .qicon { width: 33px; height: 33px; }
+
+ :where(.phase-five--guide) main .question-key { grid-template-columns: 33px minmax(0,1fr) 18px; }
+
+ :where(.phase-five--guide) main .guide-copy h3 { font-size: 26px; }
+
+ :where(.phase-five--guide) main .action-panel { padding: 17px 14px; } }
+
+:where(.phase-five--guide) main .guide-card, :where(.phase-five--guide) main .guide-card:target { scroll-margin-top: 14px; }
+
+
+/* Optical sizing for the production display face, preserving the V2 desktop wrapping. */
+@media (min-width: 1200px) {
+  :where(.phase-five--guide) main .closing h2 { max-width: 880px; }
+  :where(.phase-five--guide) main #uni .guide-copy h3 { font-size: 36px; }
+}
