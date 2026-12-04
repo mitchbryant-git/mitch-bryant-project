@@ -2,6 +2,7 @@ export default function sitemap() {
     const calculatorRoutes = [
         '',
         '/hecs-repayment-thresholds-2026-27',
+        '/why-hecs-repayment-thresholds-rise',
         '/hecs-indexation-2026',
         '/how-hecs-indexation-works',
         '/hecs-debt-and-home-loans',
