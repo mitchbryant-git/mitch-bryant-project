@@ -1803,3 +1803,244 @@
   font-family: var(--display);
   font-weight: 800;
 }
+
+/* ATN Precision Cut, scoped to Your Number. The two paint layers retain a
+   continuous diagonal edge without clipping the native control or its focus. */
+.shell {
+  --pc-panel: 9px;
+  --pc-readout: 12px;
+  --pc-key: 7px;
+  --pc-field: 5px;
+  --pc-well: 5px;
+}
+
+.categoryCard, .categoryTrigger, .fieldControl, .segmentGroup, .segmentGroup button,
+.precisionToggle, .tipButton, .housingIcon, .categoryIcon, .breakdownIcon, .emptyIcon,
+.precisionMini, .addButton, .removeButton, .precisionInsert {
+  --pc-cut: var(--pc-field);
+  --pc-inside: calc(var(--pc-cut) - .586px);
+  --pc-outline: polygon(
+    var(--pc-cut) 0, calc(100% - var(--pc-cut)) 0, 100% var(--pc-cut), 100% calc(100% - var(--pc-cut)),
+    calc(100% - var(--pc-cut)) 100%, var(--pc-cut) 100%, 0 calc(100% - var(--pc-cut)), 0 var(--pc-cut)
+  );
+  --pc-inner: polygon(
+    var(--pc-inside) 0, calc(100% - var(--pc-inside)) 0, 100% var(--pc-inside), 100% calc(100% - var(--pc-inside)),
+    calc(100% - var(--pc-inside)) 100%, var(--pc-inside) 100%, 0 calc(100% - var(--pc-inside)), 0 var(--pc-inside)
+  );
+}
+
+.categoryCard, .fieldControl, .segmentGroup, .segmentGroup button, .precisionToggle, .tipButton,
+.housingIcon, .categoryIcon, .breakdownIcon, .emptyIcon, .precisionMini,
+.itemActions .addButton, .itemActions .addButtonPrimary, .customCategoryButton, .removeButton,
+.precisionInsert {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.categoryCard::before, .categoryCard::after, .fieldControl::before, .fieldControl::after,
+.segmentGroup::before, .segmentGroup::after, .segmentGroup button::before, .segmentGroup button::after,
+.precisionToggle::before, .precisionToggle::after, .tipButton::before, .tipButton::after,
+.housingIcon::before, .housingIcon::after, .categoryIcon::before, .categoryIcon::after,
+.breakdownIcon::before, .breakdownIcon::after, .emptyIcon::before, .emptyIcon::after,
+.precisionMini::before, .precisionMini::after, .itemActions .addButton::before,
+.itemActions .addButton::after, .customCategoryButton::before, .customCategoryButton::after,
+.removeButton::before, .removeButton::after, .precisionInsert::before, .precisionInsert::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.categoryCard::before, .fieldControl::before, .segmentGroup::before, .segmentGroup button::before,
+.precisionToggle::before, .tipButton::before, .housingIcon::before, .categoryIcon::before,
+.breakdownIcon::before, .emptyIcon::before, .precisionMini::before, .itemActions .addButton::before,
+.customCategoryButton::before, .removeButton::before, .precisionInsert::before {
+  inset: 0;
+  clip-path: var(--pc-outline);
+  background: var(--pc-edge, #a69487);
+}
+.categoryCard::after, .fieldControl::after, .segmentGroup::after, .segmentGroup button::after,
+.precisionToggle::after, .tipButton::after, .housingIcon::after, .categoryIcon::after,
+.breakdownIcon::after, .emptyIcon::after, .precisionMini::after, .itemActions .addButton::after,
+.customCategoryButton::after, .removeButton::after, .precisionInsert::after {
+  inset: 1px;
+  clip-path: var(--pc-inner);
+  background: var(--pc-face, var(--paper));
+  box-shadow: var(--pc-light, none);
+}
+
+.shellFace { background: var(--face); }
+.precisionInsert {
+  --pc-cut: var(--pc-readout);
+  --pc-edge: #aa9b90;
+  --pc-light: inset 0 2px 3px #1114111a, inset 0 -1px #fff9;
+  clip-path: none;
+}
+.precisionInsert.darkReadout {
+  --pc-face: var(--ink);
+  --pc-edge: var(--ink);
+  --pc-light: inset 0 2px 4px #000a, inset 0 -2px #ffffff1a;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.housingIcon, .categoryIcon, .breakdownIcon, .emptyIcon {
+  --pc-cut: var(--pc-well);
+  --pc-light: inset 0 2px 4px #1114114a, inset 0 -1px #ffffff82;
+}
+.housingIcon {
+  --pc-edge: color-mix(in srgb, var(--accent) 54%, var(--ink));
+  --pc-face: color-mix(in srgb, var(--accent) 81%, var(--ink));
+}
+.categoryIcon, .breakdownIcon { --pc-face: var(--cat, var(--row-colour)); --pc-edge: #1114117d; }
+.breakdownIcon { --pc-face: var(--row-colour); }
+.emptyIcon { --pc-face: color-mix(in srgb, var(--cat) 22%, var(--paper)); }
+
+.categoryCard {
+  --pc-cut: var(--pc-panel);
+  --pc-edge: #ad9c8d;
+  --pc-face: #fbf4ec;
+  overflow: visible;
+  padding: 1px;
+}
+.categoryTrigger {
+  --pc-cut: calc(var(--pc-panel) - .586px);
+  isolation: isolate;
+}
+.categoryTrigger, .categoryCard.categoryCardOpen .categoryTrigger { background: none; }
+.categoryTrigger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #efe3da;
+  clip-path: var(--pc-outline);
+}
+.categoryCardOpen .categoryTrigger::before {
+  background: color-mix(in srgb, var(--cat) 18%, var(--paper));
+  clip-path: polygon(var(--pc-cut) 0, calc(100% - var(--pc-cut)) 0, 100% var(--pc-cut), 100% 100%, 0 100%, 0 var(--pc-cut));
+}
+.categoryToggle, .categoryToggle:focus-visible { border-radius: 0; }
+.categoryToggle:hover { background: none; }
+.categoryTrigger:has(.categoryToggle:hover)::before { filter: brightness(.975); }
+.categoryToggle:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+
+.fieldControl {
+  display: block;
+  min-width: 0;
+  --pc-edge: #817367;
+  --pc-face: #faf3ed;
+  --pc-light: inset 0 2px 3px #11141121, inset 0 -1px #fff9;
+}
+.fieldControl .currencyWrap { display: block; }
+.field .fieldControl .input, .field .fieldControl .select, .fieldControl .customCategoryName {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fieldControl:focus-within {
+  --pc-edge: var(--dl-purple-dark);
+  outline: 2px solid var(--dl-purple-dark);
+  outline-offset: 2px;
+}
+.categoryNameControl { flex: 1 1 auto; pointer-events: auto; z-index: 2; }
+
+.segmentGroup { --pc-cut: var(--pc-key); --pc-face: #e4d6cb; --pc-light: inset 0 2px 3px #11141122; padding: 5px; }
+.segmentGroup button { --pc-edge: transparent; --pc-face: transparent; min-height: 40px; }
+.segmentGroup button:hover { --pc-face: #f5ebe3; }
+.segmentGroup button[aria-pressed=true], .incomeSection .segmentGroup button[aria-pressed=true] {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  --pc-face: var(--purple);
+  --pc-edge: var(--dl-purple-dark);
+  --pc-light: inset 0 1px #fff7, inset 0 -2px #11141127;
+}
+.incomeSection .segmentGroup button[aria-pressed=true] { --pc-face: var(--mint); --pc-edge: #006a56; }
+.precisionToggle {
+  --pc-face: #f8eee5;
+  --pc-light: inset 0 1px #fff, inset 0 2px 3px #11141112;
+  min-height: 44px;
+}
+.precisionToggle[aria-pressed=true] { --pc-face: color-mix(in srgb, var(--mint) 20%, var(--paper)); }
+.precisionMini, .itemActions .addButton, .customCategoryButton {
+  --pc-cut: var(--pc-key);
+  --pc-light: inset 0 1px #fff9, inset 0 -2px #11141123;
+  min-height: 44px;
+}
+.incomeReadout .precisionMini {
+  --pc-edge: #006a56;
+  --pc-face: var(--mint);
+  background: none;
+}
+.itemActions .addButtonPrimary, .customCategoryButton {
+  --pc-face: color-mix(in srgb, var(--purple) 14%, var(--paper));
+}
+.customCategoryButton { width: 100%; }
+.removeButton {
+  --pc-face: var(--paper);
+  --pc-light: inset 0 1px #fff9, inset 0 -1px #11141124;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.removeButton:hover, .itemActions .addButton:hover, .customCategoryButton:hover {
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+.removeButton:hover { --pc-face: color-mix(in srgb, var(--pink) 27%, var(--paper)); }
+.itemActions .addButton:hover, .customCategoryButton:hover { --pc-face: color-mix(in srgb, var(--purple) 22%, var(--paper)); }
+.itemRow { grid-template-columns: minmax(0,1.25fr) minmax(0,.72fr) minmax(0,.76fr) 44px; }
+.tipButton {
+  --pc-face: #f7ece3;
+  --pc-light: inset 0 2px 3px #1114111e, inset 0 -1px #fff9;
+  height: 44px;
+  width: 44px;
+}
+.tipButton::before, .tipButton::after { inset: 10px; }
+.tipButton::after { inset: 11px; }
+.tipButton:hover { --pc-face: var(--cream); }
+.tipButton:focus-visible, .segmentGroup button:focus-visible, .precisionToggle:focus-visible,
+.itemActions .addButton:focus-visible, .customCategoryButton:focus-visible, .removeButton:focus-visible,
+.breakdownRow:focus-visible, .assumptionDetail summary:focus-visible {
+  outline: 2px solid var(--dl-purple-dark);
+  outline-offset: 2px;
+}
+.incomeReadout .precisionMini:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.shareRows {
+  border-radius: 0;
+  clip-path: polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+}
+.numberUnderline, .statline span i, .shareRow span::before {
+  border-radius: 0;
+  clip-path: polygon(2px 0,calc(100% - 2px) 0,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0 calc(100% - 2px),0 2px);
+}
+@media (max-width: 720px) {
+  .precisionInsert { --pc-readout: 10px; }
+  .categoryTrigger { gap: 5px; }
+  .categoryTitleRow { gap: 2px; }
+  .tipButton { margin-inline: -3px; }
+  .itemRow { grid-template-columns: minmax(0,1fr) minmax(0,.9fr) 44px; }
+  .segmentGroup button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch::after, .itemRow { transition: none; }
+  .itemRowNew { animation: none; }
+}
+
+@media (max-width: 420px) {
+  /* Keep the native picker and its arrow readable, including Fortnightly. */
+  .itemRow:has(.select) { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr) 44px; }
+  .field .fieldControl .select { padding-inline: 6px 3px; }
+  .currencyWrap .input { padding-inline-end: 5px; }
+}

@@ -921,13 +921,15 @@ export default function DreamLifeCalculatorClient() {
                       </span>
                       <span className={styles.categoryTitleRow}>
                         {isCustom ? (
-                          <input
-                            className={styles.customCategoryName}
-                            value={category.label}
-                            aria-label="Custom category name"
-                            onClick={(event) => event.stopPropagation()}
-                            onChange={(event) => renameCategory(category.id, event.target.value)}
-                          />
+                          <span className={`${styles.fieldControl} ${styles.categoryNameControl}`}>
+                            <input
+                              className={styles.customCategoryName}
+                              value={category.label}
+                              aria-label="Custom category name"
+                              onClick={(event) => event.stopPropagation()}
+                              onChange={(event) => renameCategory(category.id, event.target.value)}
+                            />
+                          </span>
                         ) : (
                           <span className={styles.categoryTitle}>
                             {category.label}
@@ -964,31 +966,35 @@ export default function DreamLifeCalculatorClient() {
                                 >
                                   <label className={styles.field}>
                                     <span className={styles.fieldLabel}>Item</span>
-                                    <TextInput
-                                      value={item.name}
-                                      onChange={(value) => updateItem(category.id, item.id, "name", value)}
-                                      placeholder={item.isBigTicket ? "Big purchase name" : "Item name"}
-                                      ariaLabel={`${category.label} item name`}
-                                    />
+                                    <span className={styles.fieldControl}>
+                                      <TextInput
+                                        value={item.name}
+                                        onChange={(value) => updateItem(category.id, item.id, "name", value)}
+                                        placeholder={item.isBigTicket ? "Big purchase name" : "Item name"}
+                                        ariaLabel={`${category.label} item name`}
+                                      />
+                                    </span>
                                   </label>
 
                                   <label className={styles.field}>
                                     <span className={styles.fieldLabel}>
                                       {item.isBigTicket ? "Total price" : "Amount"}
                                     </span>
-                                    <span className={styles.currencyWrap}>
-                                      <CurrencyInput
-                                        value={item.isBigTicket ? item.totalPrice : item.amount}
-                                        onChange={(value) =>
-                                          updateItem(
-                                            category.id,
-                                            item.id,
-                                            item.isBigTicket ? "totalPrice" : "amount",
-                                            value,
-                                          )
-                                        }
-                                        ariaLabel={`${item.name || category.label} amount`}
-                                      />
+                                    <span className={styles.fieldControl}>
+                                      <span className={styles.currencyWrap}>
+                                        <CurrencyInput
+                                          value={item.isBigTicket ? item.totalPrice : item.amount}
+                                          onChange={(value) =>
+                                            updateItem(
+                                              category.id,
+                                              item.id,
+                                              item.isBigTicket ? "totalPrice" : "amount",
+                                              value,
+                                            )
+                                          }
+                                          ariaLabel={`${item.name || category.label} amount`}
+                                        />
+                                      </span>
                                     </span>
                                   </label>
 
@@ -996,29 +1002,31 @@ export default function DreamLifeCalculatorClient() {
                                     <span className={styles.fieldLabel}>
                                       {item.isBigTicket ? "Pay off over" : "Frequency"}
                                     </span>
-                                    {item.isBigTicket ? (
-                                      <CurrencyInput
-                                        value={item.years}
-                                        onChange={(value) => updateItem(category.id, item.id, "years", value || 0)}
-                                        placeholder="Years"
-                                        ariaLabel={`${item.name || category.label} payoff years`}
-                                      />
-                                    ) : (
-                                      <select
-                                        className={styles.select}
-                                        value={item.freq}
-                                        aria-label={`${item.name || category.label} frequency`}
-                                        onChange={(event) =>
-                                          updateItem(category.id, item.id, "freq", event.target.value)
-                                        }
-                                      >
-                                        {FREQUENCIES.map((frequency) => (
-                                          <option key={frequency.value} value={frequency.value}>
-                                            {frequency.label}
-                                          </option>
-                                        ))}
-                                      </select>
-                                    )}
+                                    <span className={styles.fieldControl}>
+                                      {item.isBigTicket ? (
+                                        <CurrencyInput
+                                          value={item.years}
+                                          onChange={(value) => updateItem(category.id, item.id, "years", value || 0)}
+                                          placeholder="Years"
+                                          ariaLabel={`${item.name || category.label} payoff years`}
+                                        />
+                                      ) : (
+                                        <select
+                                          className={styles.select}
+                                          value={item.freq}
+                                          aria-label={`${item.name || category.label} frequency`}
+                                          onChange={(event) =>
+                                            updateItem(category.id, item.id, "freq", event.target.value)
+                                          }
+                                        >
+                                          {FREQUENCIES.map((frequency) => (
+                                            <option key={frequency.value} value={frequency.value}>
+                                              {frequency.label}
+                                            </option>
+                                          ))}
+                                        </select>
+                                      )}
+                                    </span>
                                   </label>
 
                                   <button
